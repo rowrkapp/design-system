@@ -1,0 +1,29 @@
+/* ============================================================
+   Autumn Theme — Warm tones (Yellow primary)
+   ============================================================ */
+
+[data-ds-theme-preset="autumn"] {
+  --ds-primary-50:  var(--ds-brand-yellow-50);
+  --ds-primary-100: var(--ds-brand-yellow-100);
+  --ds-primary-200: var(--ds-brand-yellow-200);
+  --ds-primary-300: var(--ds-brand-yellow-300);
+  --ds-primary-400: var(--ds-brand-yellow-400);
+  --ds-primary-500: var(--ds-brand-yellow-500);
+  --ds-primary-600: var(--ds-brand-yellow-600);
+  --ds-primary-700: var(--ds-brand-yellow-700);
+  --ds-primary-800: var(--ds-brand-yellow-800);
+  --ds-primary-900: var(--ds-brand-yellow-900);
+
+  --ds-bg: #fefdf8;
+  --ds-bg-subtle: #fdfbf0;
+  --ds-bg-muted: #faf5e0;
+}
+
+[data-ds-theme-preset="autumn"][data-ds-theme="dark"] {
+  --ds-bg: #1a1808;
+  --ds-bg-subtle: #161406;
+  --ds-bg-muted: #2a2610;
+  --ds-surface: #1e1b0c;
+  --ds-border: #3a3518;
+  --ds-border-strong: #4e4822;
+}

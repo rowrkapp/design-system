@@ -1,0 +1,436 @@
+/* ============================================================
+   Button Component
+   Patterns extracted from Preline UI source (preline.co/docs)
+   ============================================================ */
+
+/* Base: py-3 px-4 inline-flex items-center gap-x-2 text-sm font-medium rounded-lg */
+.ds-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  line-height: 1.5;
+  border-radius: var(--ds-radius-lg);
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ds-transition-fast),
+              background-color var(--ds-transition-fast),
+              border-color var(--ds-transition-fast),
+              box-shadow var(--ds-transition-fast);
+  user-select: none;
+}
+
+/* focus:outline-hidden */
+.ds-btn:focus-visible {
+  outline: none;
+}
+
+/* disabled:opacity-50 disabled:pointer-events-none */
+.ds-btn:disabled,
+.ds-btn.ds-disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* ---- Sizes ---- */
+
+/* Small: py-2 px-3 */
+.ds-btn-sm {
+  padding: 0.5rem 0.75rem;
+}
+
+/* Large: p-4 sm:p-5 */
+.ds-btn-lg {
+  padding: 1rem 1.25rem;
+}
+
+/* Block: w-full justify-center */
+.ds-btn-block {
+  display: flex;
+  width: 100%;
+  justify-content: center;
+}
+
+/* Pill: rounded-full */
+.ds-btn-pill {
+  border-radius: 9999px;
+}
+
+/* Icon-only: fixed square sizing */
+.ds-btn-icon {
+  padding: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.ds-btn-icon.ds-btn-sm { width: 2.375rem; height: 2.375rem; }
+.ds-btn-icon.ds-btn-lg { width: 3.875rem; height: 3.875rem; }
+.ds-btn-icon svg { flex-shrink: 0; }
+
+/* ---- Solid Variants ---- */
+
+/* bg-primary border-primary-line text-primary-foreground hover:bg-primary-hover focus:bg-primary-focus */
+.ds-btn-primary {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+}
+.ds-btn-primary:hover { background-color: var(--ds-primary-700); }
+.ds-btn-primary:focus-visible { background-color: var(--ds-primary-700); }
+
+/* bg-secondary text-secondary-foreground hover:bg-secondary-hover — Preline secondary = gray-900 */
+.ds-btn-secondary {
+  background-color: var(--ds-gray-900);
+  color: var(--ds-white);
+}
+.ds-btn-secondary:hover { background-color: var(--ds-gray-800); }
+.ds-btn-secondary:focus-visible { background-color: var(--ds-gray-800); }
+
+/* bg-teal-500 text-white hover:bg-teal-600 */
+.ds-btn-success {
+  background-color: #14b8a6;
+  color: var(--ds-white);
+}
+.ds-btn-success:hover { background-color: #0d9488; }
+.ds-btn-success:focus-visible { background-color: #0d9488; }
+
+/* bg-red-500 text-white hover:bg-red-600 */
+.ds-btn-danger {
+  background-color: #ef4444;
+  color: var(--ds-white);
+}
+.ds-btn-danger:hover { background-color: #dc2626; }
+.ds-btn-danger:focus-visible { background-color: #dc2626; }
+
+/* bg-yellow-500 text-white hover:bg-yellow-600 */
+.ds-btn-warning {
+  background-color: #eab308;
+  color: var(--ds-white);
+}
+.ds-btn-warning:hover { background-color: #ca8a04; }
+.ds-btn-warning:focus-visible { background-color: #ca8a04; }
+
+/* bg-surface-4 text-white hover:bg-surface-5 */
+.ds-btn-dark {
+  background-color: var(--ds-gray-500);
+  color: var(--ds-white);
+}
+.ds-btn-dark:hover { background-color: var(--ds-gray-600); }
+
+/* ---- White Variant ---- */
+/* bg-layer border-layer-line text-layer-foreground shadow-2xs hover:bg-layer-hover focus:bg-layer-focus */
+.ds-btn-white {
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  border-color: var(--ds-border);
+  box-shadow: var(--ds-shadow-2xs);
+}
+.ds-btn-white:hover { background-color: var(--ds-bg-subtle); }
+.ds-btn-white:focus-visible { background-color: var(--ds-bg-subtle); }
+
+/* ---- Outline Variants ---- */
+/* Preline outline: NEUTRAL border, transitions to primary on hover */
+
+/* border-layer-line text-muted-foreground-1 hover:border-primary hover:text-primary */
+.ds-btn-outline {
+  border-color: var(--ds-border);
+  color: var(--ds-text-muted);
+}
+.ds-btn-outline:hover {
+  border-color: var(--ds-primary-600);
+  color: var(--ds-primary-600);
+}
+.ds-btn-outline:focus-visible {
+  border-color: var(--ds-primary-600);
+  color: var(--ds-primary-600);
+}
+
+/* Colored outlines: border-{color} text-{color} hover:border-{color}-400 */
+.ds-btn-outline-primary {
+  border-color: var(--ds-primary-600);
+  color: var(--ds-primary-600);
+}
+.ds-btn-outline-primary:hover { border-color: var(--ds-primary-700); color: var(--ds-primary-700); }
+
+.ds-btn-outline-success {
+  border-color: #14b8a6;
+  color: #14b8a6;
+}
+.ds-btn-outline-success:hover { border-color: #2dd4bf; color: #2dd4bf; }
+
+.ds-btn-outline-danger {
+  border-color: #ef4444;
+  color: #ef4444;
+}
+.ds-btn-outline-danger:hover { border-color: #f87171; color: #f87171; }
+
+.ds-btn-outline-warning {
+  border-color: #eab308;
+  color: #eab308;
+}
+.ds-btn-outline-warning:hover { border-color: #facc15; color: #facc15; }
+
+/* ---- Ghost Variants ---- */
+/* Preline ghost: transparent bg, colored text, hover shows tinted bg */
+
+/* text-primary-600 hover:bg-primary-100 hover:text-primary-800 */
+.ds-btn-ghost {
+  color: var(--ds-primary-600);
+}
+.ds-btn-ghost:hover {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-800);
+}
+.ds-btn-ghost:focus-visible {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-800);
+}
+
+/* Neutral ghost: text-foreground hover:bg-muted-hover */
+.ds-btn-ghost-neutral {
+  color: var(--ds-text);
+}
+.ds-btn-ghost-neutral:hover {
+  background-color: var(--ds-bg-muted);
+}
+
+/* Muted ghost: text-muted-foreground-1 hover:bg-muted-hover */
+.ds-btn-ghost-muted {
+  color: var(--ds-text-muted);
+}
+.ds-btn-ghost-muted:hover {
+  background-color: var(--ds-bg-muted);
+}
+
+/* Colored ghost variants */
+.ds-btn-ghost-success { color: #14b8a6; }
+.ds-btn-ghost-success:hover { background-color: #ccfbf1; color: #115e59; }
+
+.ds-btn-ghost-danger { color: #ef4444; }
+.ds-btn-ghost-danger:hover { background-color: #fee2e2; color: #991b1b; }
+
+.ds-btn-ghost-warning { color: #eab308; }
+.ds-btn-ghost-warning:hover { background-color: #fef9c3; color: #854d0e; }
+
+/* ---- Soft Variants ---- */
+/* Preline soft: bg-{color}-100 text-{color}-800 hover:bg-{color}-200 */
+
+.ds-btn-soft-primary {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-800);
+}
+.ds-btn-soft-primary:hover { background-color: var(--ds-primary-200); }
+.ds-btn-soft-primary:focus-visible { background-color: var(--ds-primary-200); }
+
+.ds-btn-soft-success {
+  background-color: #ccfbf1;
+  color: #115e59;
+}
+.ds-btn-soft-success:hover { background-color: #99f6e4; }
+
+.ds-btn-soft-danger {
+  background-color: #fee2e2;
+  color: #991b1b;
+}
+.ds-btn-soft-danger:hover { background-color: #fecaca; }
+
+.ds-btn-soft-warning {
+  background-color: #fef9c3;
+  color: #854d0e;
+}
+.ds-btn-soft-warning:hover { background-color: #fef08a; }
+
+/* Neutral soft: bg-surface text-surface-foreground hover:bg-surface-hover */
+.ds-btn-soft-neutral {
+  background-color: var(--ds-bg-muted);
+  color: var(--ds-text);
+}
+.ds-btn-soft-neutral:hover { background-color: var(--ds-gray-200); }
+
+/* ---- Link Variants ---- */
+/* Preline link: text-primary hover:text-primary-hover, font-semibold, no padding */
+
+.ds-btn-link {
+  color: var(--ds-primary-600);
+  border: none;
+  padding: 0;
+  font-weight: var(--ds-font-semibold);
+}
+.ds-btn-link:hover { color: var(--ds-primary-700); }
+
+.ds-btn-link-dark {
+  color: var(--ds-text);
+  border: none;
+  padding: 0;
+  font-weight: var(--ds-font-semibold);
+}
+.ds-btn-link-dark:hover { color: var(--ds-primary-600); }
+
+.ds-btn-link-muted {
+  color: var(--ds-text-muted);
+  border: none;
+  padding: 0;
+  font-weight: var(--ds-font-semibold);
+}
+.ds-btn-link-muted:hover { color: var(--ds-primary-600); }
+
+/* ---- Button Group ---- */
+
+.ds-btn-group {
+  display: inline-flex;
+}
+.ds-btn-group > .ds-btn { border-radius: 0; }
+.ds-btn-group > .ds-btn:first-child {
+  border-top-left-radius: var(--ds-radius-lg);
+  border-bottom-left-radius: var(--ds-radius-lg);
+}
+.ds-btn-group > .ds-btn:last-child {
+  border-top-right-radius: var(--ds-radius-lg);
+  border-bottom-right-radius: var(--ds-radius-lg);
+}
+.ds-btn-group > .ds-btn + .ds-btn { margin-left: -1px; }
+
+/* Vertical group */
+.ds-btn-group-vertical {
+  display: inline-flex;
+  flex-direction: column;
+}
+.ds-btn-group-vertical > .ds-btn { border-radius: 0; }
+.ds-btn-group-vertical > .ds-btn:first-child {
+  border-top-left-radius: var(--ds-radius-lg);
+  border-top-right-radius: var(--ds-radius-lg);
+}
+.ds-btn-group-vertical > .ds-btn:last-child {
+  border-bottom-left-radius: var(--ds-radius-lg);
+  border-bottom-right-radius: var(--ds-radius-lg);
+}
+.ds-btn-group-vertical > .ds-btn + .ds-btn { margin-top: -1px; }
+
+/* Pill group (thumbs up/down pattern) */
+.ds-btn-group-pill {
+  display: inline-flex;
+  background-color: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: 9999px;
+  padding: 0.125rem;
+}
+.ds-btn-group-pill > .ds-btn {
+  border: none;
+  border-radius: 9999px;
+  padding: 0;
+  width: 2rem;
+  height: 2rem;
+  color: var(--ds-text-muted);
+  box-shadow: none;
+}
+.ds-btn-group-pill > .ds-btn:hover {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-600);
+}
+
+/* ---- Loading State ---- */
+/* Preline: animate-spin border-3 border-current border-t-transparent rounded-[999px] */
+
+.ds-spinner-btn {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 3px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 999px;
+  animation: ds-spin 0.6s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes ds-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Dark Mode ---- */
+
+[data-ds-theme="dark"] .ds-btn-secondary {
+  background-color: var(--ds-white);
+  color: var(--ds-neutral-800);
+}
+[data-ds-theme="dark"] .ds-btn-secondary:hover {
+  background-color: var(--ds-neutral-100);
+}
+
+[data-ds-theme="dark"] .ds-btn-white {
+  background-color: var(--ds-neutral-800);
+  color: var(--ds-neutral-200);
+  border-color: var(--ds-neutral-700);
+}
+[data-ds-theme="dark"] .ds-btn-white:hover {
+  background-color: var(--ds-neutral-700);
+}
+
+[data-ds-theme="dark"] .ds-btn-outline {
+  border-color: var(--ds-neutral-700);
+  color: var(--ds-neutral-400);
+}
+[data-ds-theme="dark"] .ds-btn-outline:hover {
+  border-color: var(--ds-primary-500);
+  color: var(--ds-primary-400);
+}
+
+[data-ds-theme="dark"] .ds-btn-ghost {
+  color: var(--ds-primary-500);
+}
+[data-ds-theme="dark"] .ds-btn-ghost:hover {
+  background-color: rgb(37 99 235 / 0.2);
+  color: var(--ds-primary-400);
+}
+[data-ds-theme="dark"] .ds-btn-ghost:focus-visible {
+  background-color: rgb(30 64 175 / 0.3);
+  color: var(--ds-primary-400);
+}
+
+[data-ds-theme="dark"] .ds-btn-ghost-neutral {
+  color: var(--ds-neutral-200);
+}
+[data-ds-theme="dark"] .ds-btn-ghost-neutral:hover {
+  background-color: var(--ds-neutral-700);
+}
+
+[data-ds-theme="dark"] .ds-btn-soft-primary {
+  background-color: rgb(37 99 235 / 0.2);
+  color: var(--ds-primary-400);
+}
+[data-ds-theme="dark"] .ds-btn-soft-primary:hover {
+  background-color: rgb(37 99 235 / 0.3);
+}
+
+[data-ds-theme="dark"] .ds-btn-soft-success {
+  background-color: rgb(20 184 166 / 0.3);
+  color: #5eead4;
+}
+[data-ds-theme="dark"] .ds-btn-soft-success:hover {
+  background-color: rgb(20 184 166 / 0.2);
+}
+
+[data-ds-theme="dark"] .ds-btn-soft-danger {
+  background-color: rgb(239 68 68 / 0.3);
+  color: #fca5a5;
+}
+[data-ds-theme="dark"] .ds-btn-soft-danger:hover {
+  background-color: rgb(239 68 68 / 0.2);
+}
+
+[data-ds-theme="dark"] .ds-btn-soft-warning {
+  background-color: rgb(234 179 8 / 0.3);
+  color: #fde047;
+}
+[data-ds-theme="dark"] .ds-btn-soft-warning:hover {
+  background-color: rgb(234 179 8 / 0.2);
+}
+
+[data-ds-theme="dark"] .ds-btn-link {
+  color: var(--ds-primary-500);
+}
+[data-ds-theme="dark"] .ds-btn-link:hover {
+  color: var(--ds-primary-400);
+}

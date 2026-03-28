@@ -1,0 +1,244 @@
+/* ============================================================
+   Brand Color Palettes
+   Raw color scales available for theme composition.
+   Set data-ds-brand="color" on <html> to switch primary.
+   ============================================================ */
+
+:root {
+  /* Blue (default) */
+  --ds-brand-blue-50: #eff6ff;
+  --ds-brand-blue-100: #dbeafe;
+  --ds-brand-blue-200: #bfdbfe;
+  --ds-brand-blue-300: #93c5fd;
+  --ds-brand-blue-400: #60a5fa;
+  --ds-brand-blue-500: #3b82f6;
+  --ds-brand-blue-600: #2563eb;
+  --ds-brand-blue-700: #1d4ed8;
+  --ds-brand-blue-800: #1e40af;
+  --ds-brand-blue-900: #1e3a8a;
+  --ds-brand-blue-950: #172554;
+
+  /* Amber */
+  --ds-brand-amber-50: #fffbeb;
+  --ds-brand-amber-100: #fef3c7;
+  --ds-brand-amber-200: #fde68a;
+  --ds-brand-amber-300: #fcd34d;
+  --ds-brand-amber-400: #fbbf24;
+  --ds-brand-amber-500: #f59e0b;
+  --ds-brand-amber-600: #d97706;
+  --ds-brand-amber-700: #b45309;
+  --ds-brand-amber-800: #92400e;
+  --ds-brand-amber-900: #78350f;
+  --ds-brand-amber-950: #451a03;
+
+  /* Fuchsia */
+  --ds-brand-fuchsia-50: #fdf4ff;
+  --ds-brand-fuchsia-100: #fae8ff;
+  --ds-brand-fuchsia-200: #f5d0fe;
+  --ds-brand-fuchsia-300: #f0abfc;
+  --ds-brand-fuchsia-400: #e879f9;
+  --ds-brand-fuchsia-500: #d946ef;
+  --ds-brand-fuchsia-600: #c026d3;
+  --ds-brand-fuchsia-700: #a21caf;
+  --ds-brand-fuchsia-800: #86198f;
+  --ds-brand-fuchsia-900: #701a75;
+  --ds-brand-fuchsia-950: #4a044e;
+
+  /* Cyan */
+  --ds-brand-cyan-50: #ecfeff;
+  --ds-brand-cyan-100: #cffafe;
+  --ds-brand-cyan-200: #a5f3fc;
+  --ds-brand-cyan-300: #67e8f9;
+  --ds-brand-cyan-400: #22d3ee;
+  --ds-brand-cyan-500: #06b6d4;
+  --ds-brand-cyan-600: #0891b2;
+  --ds-brand-cyan-700: #0e7490;
+  --ds-brand-cyan-800: #155e75;
+  --ds-brand-cyan-900: #164e63;
+  --ds-brand-cyan-950: #083344;
+
+  /* Yellow */
+  --ds-brand-yellow-50: #fefce8;
+  --ds-brand-yellow-100: #fef9c3;
+  --ds-brand-yellow-200: #fef08a;
+  --ds-brand-yellow-300: #fde047;
+  --ds-brand-yellow-400: #facc15;
+  --ds-brand-yellow-500: #eab308;
+  --ds-brand-yellow-600: #ca8a04;
+  --ds-brand-yellow-700: #a16207;
+  --ds-brand-yellow-800: #854d0e;
+  --ds-brand-yellow-900: #713f12;
+  --ds-brand-yellow-950: #422006;
+
+  /* Gray */
+  --ds-brand-gray-50: #f9fafb;
+  --ds-brand-gray-100: #f3f4f6;
+  --ds-brand-gray-200: #e5e7eb;
+  --ds-brand-gray-300: #d1d5db;
+  --ds-brand-gray-400: #9ca3af;
+  --ds-brand-gray-500: #6b7280;
+  --ds-brand-gray-600: #4b5563;
+  --ds-brand-gray-700: #374151;
+  --ds-brand-gray-800: #1f2937;
+  --ds-brand-gray-900: #111827;
+  --ds-brand-gray-950: #030712;
+
+  /* Pink */
+  --ds-brand-pink-50: #fdf2f8;
+  --ds-brand-pink-100: #fce7f3;
+  --ds-brand-pink-200: #fbcfe8;
+  --ds-brand-pink-300: #f9a8d4;
+  --ds-brand-pink-400: #f472b6;
+  --ds-brand-pink-500: #ec4899;
+  --ds-brand-pink-600: #db2777;
+  --ds-brand-pink-700: #be185d;
+  --ds-brand-pink-800: #9d174d;
+  --ds-brand-pink-900: #831843;
+  --ds-brand-pink-950: #500724;
+
+  /* Mauve (Cashmere) — custom dusty rose palette */
+  --ds-brand-mauve-50: #faf5f7;
+  --ds-brand-mauve-100: #f5e9ee;
+  --ds-brand-mauve-200: #ebd4de;
+  --ds-brand-mauve-300: #dab3c4;
+  --ds-brand-mauve-400: #c48aa3;
+  --ds-brand-mauve-500: #ad6685;
+  --ds-brand-mauve-600: #964d6b;
+  --ds-brand-mauve-700: #7d3d56;
+  --ds-brand-mauve-800: #693548;
+  --ds-brand-mauve-900: #59303f;
+  --ds-brand-mauve-950: #331a23;
+
+  /* Avocado (Olive) — muted green palette */
+  --ds-brand-avocado-50: #f6f7f0;
+  --ds-brand-avocado-100: #e9ecd8;
+  --ds-brand-avocado-200: #d5dab5;
+  --ds-brand-avocado-300: #b9c288;
+  --ds-brand-avocado-400: #9faa62;
+  --ds-brand-avocado-500: #829045;
+  --ds-brand-avocado-600: #657134;
+  --ds-brand-avocado-700: #4e572b;
+  --ds-brand-avocado-800: #404727;
+  --ds-brand-avocado-900: #373d24;
+  --ds-brand-avocado-950: #1c2010;
+}
+
+/* ---- Brand color mapping ---- */
+/* Default: blue */
+:root,
+[data-ds-brand="blue"] {
+  --ds-primary-50:  var(--ds-brand-blue-50);
+  --ds-primary-100: var(--ds-brand-blue-100);
+  --ds-primary-200: var(--ds-brand-blue-200);
+  --ds-primary-300: var(--ds-brand-blue-300);
+  --ds-primary-400: var(--ds-brand-blue-400);
+  --ds-primary-500: var(--ds-brand-blue-500);
+  --ds-primary-600: var(--ds-brand-blue-600);
+  --ds-primary-700: var(--ds-brand-blue-700);
+  --ds-primary-800: var(--ds-brand-blue-800);
+  --ds-primary-900: var(--ds-brand-blue-900);
+}
+
+[data-ds-brand="amber"] {
+  --ds-primary-50:  var(--ds-brand-amber-50);
+  --ds-primary-100: var(--ds-brand-amber-100);
+  --ds-primary-200: var(--ds-brand-amber-200);
+  --ds-primary-300: var(--ds-brand-amber-300);
+  --ds-primary-400: var(--ds-brand-amber-400);
+  --ds-primary-500: var(--ds-brand-amber-500);
+  --ds-primary-600: var(--ds-brand-amber-600);
+  --ds-primary-700: var(--ds-brand-amber-700);
+  --ds-primary-800: var(--ds-brand-amber-800);
+  --ds-primary-900: var(--ds-brand-amber-900);
+}
+
+[data-ds-brand="fuchsia"] {
+  --ds-primary-50:  var(--ds-brand-fuchsia-50);
+  --ds-primary-100: var(--ds-brand-fuchsia-100);
+  --ds-primary-200: var(--ds-brand-fuchsia-200);
+  --ds-primary-300: var(--ds-brand-fuchsia-300);
+  --ds-primary-400: var(--ds-brand-fuchsia-400);
+  --ds-primary-500: var(--ds-brand-fuchsia-500);
+  --ds-primary-600: var(--ds-brand-fuchsia-600);
+  --ds-primary-700: var(--ds-brand-fuchsia-700);
+  --ds-primary-800: var(--ds-brand-fuchsia-800);
+  --ds-primary-900: var(--ds-brand-fuchsia-900);
+}
+
+[data-ds-brand="cyan"] {
+  --ds-primary-50:  var(--ds-brand-cyan-50);
+  --ds-primary-100: var(--ds-brand-cyan-100);
+  --ds-primary-200: var(--ds-brand-cyan-200);
+  --ds-primary-300: var(--ds-brand-cyan-300);
+  --ds-primary-400: var(--ds-brand-cyan-400);
+  --ds-primary-500: var(--ds-brand-cyan-500);
+  --ds-primary-600: var(--ds-brand-cyan-600);
+  --ds-primary-700: var(--ds-brand-cyan-700);
+  --ds-primary-800: var(--ds-brand-cyan-800);
+  --ds-primary-900: var(--ds-brand-cyan-900);
+}
+
+[data-ds-brand="yellow"] {
+  --ds-primary-50:  var(--ds-brand-yellow-50);
+  --ds-primary-100: var(--ds-brand-yellow-100);
+  --ds-primary-200: var(--ds-brand-yellow-200);
+  --ds-primary-300: var(--ds-brand-yellow-300);
+  --ds-primary-400: var(--ds-brand-yellow-400);
+  --ds-primary-500: var(--ds-brand-yellow-500);
+  --ds-primary-600: var(--ds-brand-yellow-600);
+  --ds-primary-700: var(--ds-brand-yellow-700);
+  --ds-primary-800: var(--ds-brand-yellow-800);
+  --ds-primary-900: var(--ds-brand-yellow-900);
+}
+
+[data-ds-brand="gray"] {
+  --ds-primary-50:  var(--ds-brand-gray-50);
+  --ds-primary-100: var(--ds-brand-gray-100);
+  --ds-primary-200: var(--ds-brand-gray-200);
+  --ds-primary-300: var(--ds-brand-gray-300);
+  --ds-primary-400: var(--ds-brand-gray-400);
+  --ds-primary-500: var(--ds-brand-gray-500);
+  --ds-primary-600: var(--ds-brand-gray-600);
+  --ds-primary-700: var(--ds-brand-gray-700);
+  --ds-primary-800: var(--ds-brand-gray-800);
+  --ds-primary-900: var(--ds-brand-gray-900);
+}
+
+[data-ds-brand="pink"] {
+  --ds-primary-50:  var(--ds-brand-pink-50);
+  --ds-primary-100: var(--ds-brand-pink-100);
+  --ds-primary-200: var(--ds-brand-pink-200);
+  --ds-primary-300: var(--ds-brand-pink-300);
+  --ds-primary-400: var(--ds-brand-pink-400);
+  --ds-primary-500: var(--ds-brand-pink-500);
+  --ds-primary-600: var(--ds-brand-pink-600);
+  --ds-primary-700: var(--ds-brand-pink-700);
+  --ds-primary-800: var(--ds-brand-pink-800);
+  --ds-primary-900: var(--ds-brand-pink-900);
+}
+
+[data-ds-brand="mauve"] {
+  --ds-primary-50:  var(--ds-brand-mauve-50);
+  --ds-primary-100: var(--ds-brand-mauve-100);
+  --ds-primary-200: var(--ds-brand-mauve-200);
+  --ds-primary-300: var(--ds-brand-mauve-300);
+  --ds-primary-400: var(--ds-brand-mauve-400);
+  --ds-primary-500: var(--ds-brand-mauve-500);
+  --ds-primary-600: var(--ds-brand-mauve-600);
+  --ds-primary-700: var(--ds-brand-mauve-700);
+  --ds-primary-800: var(--ds-brand-mauve-800);
+  --ds-primary-900: var(--ds-brand-mauve-900);
+}
+
+[data-ds-brand="avocado"] {
+  --ds-primary-50:  var(--ds-brand-avocado-50);
+  --ds-primary-100: var(--ds-brand-avocado-100);
+  --ds-primary-200: var(--ds-brand-avocado-200);
+  --ds-primary-300: var(--ds-brand-avocado-300);
+  --ds-primary-400: var(--ds-brand-avocado-400);
+  --ds-primary-500: var(--ds-brand-avocado-500);
+  --ds-primary-600: var(--ds-brand-avocado-600);
+  --ds-primary-700: var(--ds-brand-avocado-700);
+  --ds-primary-800: var(--ds-brand-avocado-800);
+  --ds-primary-900: var(--ds-brand-avocado-900);
+}

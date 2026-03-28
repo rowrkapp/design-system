@@ -1,0 +1,105 @@
+/* ============================================================
+   Table Component
+   ============================================================ */
+
+.ds-table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-table {
+  width: 100%;
+  font-size: var(--ds-text-sm);
+  text-align: left;
+}
+
+.ds-table th {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-weight: var(--ds-font-semibold);
+  font-size: var(--ds-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ds-text-muted);
+  background-color: var(--ds-bg-subtle);
+  border-bottom: 1px solid var(--ds-border);
+  white-space: nowrap;
+}
+
+.ds-table td {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-text);
+  vertical-align: middle;
+}
+
+.ds-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Hover rows */
+.ds-table-hover tbody tr {
+  transition: background-color var(--ds-transition-fast);
+}
+.ds-table-hover tbody tr:hover {
+  background-color: var(--ds-bg-subtle);
+}
+
+/* Striped rows */
+.ds-table-striped tbody tr:nth-child(even) {
+  background-color: var(--ds-bg-subtle);
+}
+
+/* Compact */
+.ds-table-compact th,
+.ds-table-compact td {
+  padding: var(--ds-space-2) var(--ds-space-3);
+}
+
+/* Borderless */
+.ds-table-borderless td {
+  border-bottom: none;
+}
+
+/* Sortable header */
+.ds-table-sort {
+  cursor: pointer;
+  user-select: none;
+}
+.ds-table-sort:hover {
+  color: var(--ds-text);
+}
+
+/* Bordered */
+.ds-table-bordered td,
+.ds-table-bordered th {
+  border: 1px solid var(--ds-border);
+}
+
+/* Gray header */
+.ds-table-gray-header thead {
+  background-color: var(--ds-gray-100);
+}
+
+/* Shadow */
+.ds-table-shadow {
+  box-shadow: var(--ds-shadow);
+}
+
+/* Highlighted row */
+.ds-table tr.ds-table-highlight {
+  background-color: var(--ds-primary-50);
+}
+
+/* Highlighted cell */
+.ds-table td.ds-table-highlight {
+  background-color: var(--ds-primary-50);
+}
+
+/* Column dividers */
+.ds-table-divided th {
+  border-right: 1px solid var(--ds-border);
+}
+.ds-table-divided th:last-child {
+  border-right: none;
+}

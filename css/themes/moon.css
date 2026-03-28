@@ -1,0 +1,29 @@
+/* ============================================================
+   Moon Theme — Deep navy/gray tones (Gray primary)
+   ============================================================ */
+
+[data-ds-theme-preset="moon"] {
+  --ds-primary-50:  var(--ds-brand-gray-50);
+  --ds-primary-100: var(--ds-brand-gray-100);
+  --ds-primary-200: var(--ds-brand-gray-200);
+  --ds-primary-300: var(--ds-brand-gray-300);
+  --ds-primary-400: var(--ds-brand-gray-400);
+  --ds-primary-500: var(--ds-brand-gray-500);
+  --ds-primary-600: var(--ds-brand-gray-600);
+  --ds-primary-700: var(--ds-brand-gray-700);
+  --ds-primary-800: var(--ds-brand-gray-800);
+  --ds-primary-900: var(--ds-brand-gray-900);
+
+  --ds-bg: #fafafa;
+  --ds-bg-subtle: #f5f5f5;
+  --ds-bg-muted: #ebebeb;
+}
+
+[data-ds-theme-preset="moon"][data-ds-theme="dark"] {
+  --ds-bg: #121218;
+  --ds-bg-subtle: #0e0e14;
+  --ds-bg-muted: #1e1e28;
+  --ds-surface: #161620;
+  --ds-border: #2a2a38;
+  --ds-border-strong: #3a3a4a;
+}

@@ -1,0 +1,27 @@
+/* ============================================================
+   Design System — All Styles
+   Import this single file to get the complete design system CSS
+   ============================================================ */
+
+@import "./core.css";
+@import "./themes/index.css";
+@import "./components/button.css";
+@import "./components/card.css";
+@import "./components/badge.css";
+@import "./components/alert.css";
+@import "./components/avatar.css";
+@import "./components/form.css";
+@import "./components/table.css";
+@import "./components/progress.css";
+@import "./components/dropdown.css";
+@import "./components/modal.css";
+@import "./components/tabs.css";
+@import "./components/accordion.css";
+@import "./components/tooltip.css";
+@import "./components/toast.css";
+@import "./components/stepper.css";
+@import "./components/navbar.css";
+@import "./components/carousel.css";
+@import "./components/list-group.css";
+@import "./components/rating.css";
+@import "./components/legend.css";

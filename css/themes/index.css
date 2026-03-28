@@ -1,0 +1,15 @@
+/* ============================================================
+   Themes — All theme presets
+   Import this file to get all 9 themes.
+   Activate via: data-ds-theme-preset="name" on <html>
+   ============================================================ */
+
+@import "./default.css";
+@import "./harvest.css";
+@import "./retro.css";
+@import "./ocean.css";
+@import "./autumn.css";
+@import "./moon.css";
+@import "./bubblegum.css";
+@import "./cashmere.css";
+@import "./olive.css";

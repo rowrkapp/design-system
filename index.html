@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="en" data-ds-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Components</title>
+  <!-- System font stack — matches Preline/Tailwind v4 defaults -->
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/themes/index.css">
+  <link rel="stylesheet" href="css/components/button.css">
+  <link rel="stylesheet" href="css/components/card.css">
+  <link rel="stylesheet" href="css/components/badge.css">
+  <link rel="stylesheet" href="css/components/alert.css">
+  <link rel="stylesheet" href="css/components/avatar.css">
+  <link rel="stylesheet" href="css/components/form.css">
+  <link rel="stylesheet" href="css/components/table.css">
+  <link rel="stylesheet" href="css/components/progress.css">
+  <link rel="stylesheet" href="css/components/dropdown.css">
+  <link rel="stylesheet" href="css/components/modal.css">
+  <link rel="stylesheet" href="css/components/tabs.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/components/tooltip.css">
+  <link rel="stylesheet" href="css/components/toast.css">
+  <link rel="stylesheet" href="css/components/stepper.css">
+  <link rel="stylesheet" href="css/components/navbar.css">
+  <link rel="stylesheet" href="css/components/carousel.css">
+  <link rel="stylesheet" href="css/components/list-group.css">
+  <link rel="stylesheet" href="css/components/rating.css">
+  <link rel="stylesheet" href="css/components/legend.css">
+  <style>
+    /* ---- Showcase Layout ---- */
+    .showcase-layout {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .showcase-sidebar {
+      width: 260px;
+      flex-shrink: 0;
+      background: var(--ds-white);
+      border-right: 1px solid var(--ds-gray-200);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      padding: 1.5rem 0;
+      z-index: 10;
+    }
+    .showcase-sidebar::-webkit-scrollbar { width: 4px; }
+    .showcase-sidebar::-webkit-scrollbar-thumb { background: var(--ds-gray-200); border-radius: 9999px; }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0 1.25rem 1.25rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ds-gray-800);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ds-gray-200);
+      margin-bottom: 1rem;
+    }
+    .sidebar-brand svg { flex-shrink: 0; }
+
+    .sidebar-section-label {
+      padding: 0.5rem 1.25rem;
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-gray-400);
+      margin-top: 0.75rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4375rem 1.25rem;
+      font-size: 0.8125rem;
+      font-weight: 400;
+      color: var(--ds-gray-600);
+      text-decoration: none;
+      transition: color 150ms, background-color 150ms;
+    }
+    .sidebar-link:hover {
+      color: var(--ds-gray-800);
+    }
+    .sidebar-link.active {
+      color: var(--ds-primary-600);
+      font-weight: 500;
+    }
+
+    /* Main content */
+    .showcase-main {
+      flex: 1;
+      min-width: 0;
+      background: var(--ds-gray-50);
+    }
+
+    .showcase-header {
+      background: var(--ds-white);
+      border-bottom: 1px solid var(--ds-gray-200);
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 9;
+    }
+    .showcase-header-left {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .showcase-header-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .showcase-content {
+      max-width: 900px;
+      padding: 2.5rem 2.5rem 5rem;
+    }
+
+    .showcase-hero {
+      margin-bottom: 3rem;
+    }
+    .showcase-hero h1 {
+      font-size: 1.875rem;
+      font-weight: 700;
+      color: var(--ds-gray-800);
+      line-height: 1.25;
+      letter-spacing: -0.025em;
+    }
+    .showcase-hero p {
+      margin-top: 0.625rem;
+      font-size: 0.9375rem;
+      color: var(--ds-gray-500);
+      line-height: 1.6;
+      max-width: 600px;
+    }
+
+    /* Section */
+    .comp-section {
+      margin-bottom: 3.5rem;
+    }
+    .comp-section-header {
+      margin-bottom: 1.25rem;
+    }
+    .comp-section-header h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--ds-gray-800);
+      letter-spacing: -0.01em;
+    }
+    .comp-section-header p {
+      font-size: 0.8125rem;
+      color: var(--ds-gray-500);
+      margin-top: 0.25rem;
+      line-height: 1.6;
+    }
+
+    /* Preview card */
+    .preview-card {
+      background: var(--ds-white);
+      border: 1px solid var(--ds-gray-200);
+      border-radius: 0.75rem;
+      overflow: hidden;
+    }
+    .preview-card + .preview-card {
+      margin-top: 1rem;
+    }
+    .preview-body {
+      padding: 1.5rem 1.75rem;
+    }
+    .preview-label {
+      font-size: 0.6875rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ds-gray-400);
+      margin-bottom: 0.875rem;
+    }
+    .preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .preview-row + .preview-row {
+      margin-top: 0.75rem;
+    }
+    .preview-row-lg {
+      gap: 0.75rem;
+    }
+    .preview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .preview-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .preview-footer {
+      padding: 0.625rem 1.75rem;
+      background: var(--ds-gray-50);
+      border-top: 1px solid var(--ds-gray-200);
+      font-size: 0.6875rem;
+      color: var(--ds-gray-400);
+      font-family: var(--ds-font-mono);
+    }
+    .preview-divider {
+      border: 0;
+      border-top: 1px solid var(--ds-gray-100);
+      margin: 1.25rem 0;
+    }
+
+    /* Theme preset button */
+    .theme-preset-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.375rem;
+      padding: 0.75rem 0.5rem;
+      border: 1px solid var(--ds-gray-200);
+      border-radius: 0.625rem;
+      background: var(--ds-white);
+      cursor: pointer;
+      transition: border-color 150ms, box-shadow 150ms;
+      text-align: center;
+    }
+    .theme-preset-btn:hover {
+      border-color: var(--ds-gray-300);
+    }
+    .theme-preset-btn.active {
+      border-color: var(--ds-primary-500);
+      box-shadow: 0 0 0 2px var(--ds-primary-100);
+    }
+    .theme-preset-swatch {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(0,0,0,0.06);
+    }
+    .theme-preset-name {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--ds-gray-800);
+    }
+    .theme-preset-color {
+      font-size: 0.625rem;
+      color: var(--ds-gray-400);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Brand color button */
+    .brand-color-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 0.5rem;
+      border: 2px solid var(--ds-gray-200);
+      background: var(--ds-white);
+      cursor: pointer;
+      padding: 3px;
+      transition: border-color 150ms, box-shadow 150ms;
+    }
+    .brand-color-btn span {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 0.25rem;
+    }
+    .brand-color-btn:hover {
+      border-color: var(--ds-gray-400);
+    }
+    .brand-color-btn.active {
+      border-color: var(--ds-primary-500);
+      box-shadow: 0 0 0 2px var(--ds-primary-100);
+    }
+
+    /* Dark mode adjustments for theme picker (neutral scale) */
+    [data-ds-theme="dark"] .theme-preset-btn {
+      background: var(--ds-neutral-800);
+      border-color: var(--ds-neutral-700);
+    }
+    [data-ds-theme="dark"] .theme-preset-btn:hover { border-color: var(--ds-neutral-600); }
+    [data-ds-theme="dark"] .theme-preset-btn.active { border-color: var(--ds-primary-400); box-shadow: 0 0 0 2px rgba(96,165,250,0.15); }
+    [data-ds-theme="dark"] .theme-preset-name { color: var(--ds-neutral-200); }
+    [data-ds-theme="dark"] .brand-color-btn { background: var(--ds-neutral-800); border-color: var(--ds-neutral-700); }
+    [data-ds-theme="dark"] .brand-color-btn:hover { border-color: var(--ds-neutral-500); }
+    [data-ds-theme="dark"] .brand-color-btn.active { border-color: var(--ds-primary-400); box-shadow: 0 0 0 2px rgba(96,165,250,0.15); }
+
+    /* Responsive: collapse sidebar */
+    @media (max-width: 860px) {
+      .showcase-sidebar { display: none; }
+      .showcase-content { padding: 2rem 1.25rem 4rem; }
+    }
+
+    /* Dark mode overrides for showcase chrome (neutral scale) */
+    [data-ds-theme="dark"] .showcase-sidebar {
+      background: var(--ds-neutral-800);
+      border-color: var(--ds-neutral-700);
+    }
+    [data-ds-theme="dark"] .sidebar-brand { color: var(--ds-neutral-200); border-color: var(--ds-neutral-700); }
+    [data-ds-theme="dark"] .sidebar-link { color: var(--ds-neutral-400); }
+    [data-ds-theme="dark"] .sidebar-link:hover { color: var(--ds-neutral-200); }
+    [data-ds-theme="dark"] .sidebar-link.active { color: var(--ds-primary-400); }
+    [data-ds-theme="dark"] .showcase-main { background: var(--ds-neutral-900); }
+    [data-ds-theme="dark"] .showcase-header { background: var(--ds-neutral-800); border-color: var(--ds-neutral-700); }
+    [data-ds-theme="dark"] .showcase-hero h1 { color: var(--ds-neutral-100); }
+    [data-ds-theme="dark"] .comp-section-header h2 { color: var(--ds-neutral-100); }
+    [data-ds-theme="dark"] .preview-card { background: var(--ds-neutral-800); border-color: var(--ds-neutral-700); }
+    [data-ds-theme="dark"] .preview-footer { background: var(--ds-neutral-900); border-color: var(--ds-neutral-700); }
+    [data-ds-theme="dark"] .preview-divider { border-color: var(--ds-neutral-700); }
+  </style>
+</head>
+<body>
+
+<div class="showcase-layout">
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="showcase-sidebar">
+    <a href="#" class="sidebar-brand">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="6" fill="#2563EB"/><path d="M7 12l3.5 3.5L17 9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Design System
+    </a>
+
+    <div class="sidebar-section-label">Getting Started</div>
+    <a href="#" class="sidebar-link active">All Components</a>
+
+    <div class="sidebar-section-label">Theming</div>
+    <a href="#themes" class="sidebar-link">Themes &amp; Brands</a>
+
+    <div class="sidebar-section-label">Base</div>
+    <a href="#buttons" class="sidebar-link">Buttons</a>
+    <a href="#badges" class="sidebar-link">Badges</a>
+    <a href="#alerts" class="sidebar-link">Alerts</a>
+    <a href="#avatars" class="sidebar-link">Avatars</a>
+    <a href="#cards" class="sidebar-link">Cards</a>
+    <a href="#typography" class="sidebar-link">Typography</a>
+
+    <div class="sidebar-section-label">Forms</div>
+    <a href="#forms" class="sidebar-link">Inputs</a>
+    <a href="#tables" class="sidebar-link">Tables</a>
+
+    <div class="sidebar-section-label">Feedback</div>
+    <a href="#progress" class="sidebar-link">Progress &amp; Spinners</a>
+    <a href="#toasts" class="sidebar-link">Toasts</a>
+
+    <div class="sidebar-section-label">Navigation</div>
+    <a href="#tabs" class="sidebar-link">Tabs</a>
+    <a href="#navigation" class="sidebar-link">Pagination</a>
+    <a href="#stepper" class="sidebar-link">Stepper</a>
+
+    <div class="sidebar-section-label">Overlays</div>
+    <a href="#dropdowns" class="sidebar-link">Dropdowns</a>
+    <a href="#overlays" class="sidebar-link">Modal &amp; Offcanvas</a>
+    <a href="#tooltips" class="sidebar-link">Tooltips</a>
+    <a href="#accordion" class="sidebar-link">Accordion</a>
+
+    <div class="sidebar-section-label">Data</div>
+    <a href="#list-group" class="sidebar-link">List Group &amp; Timeline</a>
+    <a href="#ratings" class="sidebar-link">Ratings</a>
+    <a href="#legends" class="sidebar-link">Legend Indicators</a>
+    <a href="#extras" class="sidebar-link">Extras</a>
+  </aside>
+
+  <!-- ===== Main ===== -->
+  <div class="showcase-main">
+
+    <!-- Top bar -->
+    <header class="showcase-header">
+      <div class="showcase-header-left">
+        <span style="font-size: 0.8125rem; font-weight: 500; color: var(--ds-gray-800);">Components</span>
+        <span class="ds-badge ds-badge-soft-primary" style="font-size: 0.6875rem;">v1.0</span>
+      </div>
+      <div class="showcase-header-right">
+        <button class="ds-btn ds-btn-ghost ds-btn-sm ds-btn-icon" id="theme-panel-toggle" title="Theme settings">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+        </button>
+        <button class="ds-btn ds-btn-ghost ds-btn-sm ds-btn-icon" data-ds-theme-switch title="Toggle dark mode">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="showcase-content">
+
+      <!-- Hero -->
+      <div class="showcase-hero">
+        <h1>Component Library</h1>
+        <p>A production-ready, portable design system built with vanilla CSS and JavaScript. Zero dependencies, framework-agnostic, with full dark mode and accessibility support.</p>
+      </div>
+
+      <!-- ==================== THEMES ==================== -->
+      <section id="themes" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Themes &amp; Brand Colors</h2>
+          <p>9 premade theme presets with customizable brand colors. Themes adjust background tints and primary palette. Brand colors override just the primary scale independently.</p>
+        </div>
+
+        <!-- Theme Presets -->
+        <div class="preview-card">
+          <div class="preview-body" data-ds-theme-switch>
+            <div class="preview-label">Theme Presets</div>
+            <p style="font-size:0.8125rem; color:var(--ds-text-muted); margin-bottom:1rem;">Each preset sets a primary color and adjusts background tints to match. Set via <code>data-ds-theme-preset</code> on <code>&lt;html&gt;</code>.</p>
+            <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:0.5rem;" id="theme-presets-grid">
+
+              <button class="theme-preset-btn active" data-ds-preset-value="default">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #eff6ff, #2563eb);"></span>
+                <span class="theme-preset-name">Default</span>
+                <span class="theme-preset-color">Blue</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="harvest">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #fffbeb, #d97706);"></span>
+                <span class="theme-preset-name">Harvest</span>
+                <span class="theme-preset-color">Amber</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="retro">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #fdf4ff, #c026d3);"></span>
+                <span class="theme-preset-name">Retro</span>
+                <span class="theme-preset-color">Fuchsia</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="ocean">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #ecfeff, #0891b2);"></span>
+                <span class="theme-preset-name">Ocean</span>
+                <span class="theme-preset-color">Cyan</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="autumn">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #fefce8, #ca8a04);"></span>
+                <span class="theme-preset-name">Autumn</span>
+                <span class="theme-preset-color">Yellow</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="moon">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #f9fafb, #4b5563);"></span>
+                <span class="theme-preset-name">Moon</span>
+                <span class="theme-preset-color">Gray</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="bubblegum">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #fdf2f8, #db2777);"></span>
+                <span class="theme-preset-name">Bubblegum</span>
+                <span class="theme-preset-color">Pink</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="cashmere">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #faf5f7, #964d6b);"></span>
+                <span class="theme-preset-name">Cashmere</span>
+                <span class="theme-preset-color">Mauve</span>
+              </button>
+
+              <button class="theme-preset-btn" data-ds-preset-value="olive">
+                <span class="theme-preset-swatch" style="background:linear-gradient(135deg, #f6f7f0, #657134);"></span>
+                <span class="theme-preset-name">Olive</span>
+                <span class="theme-preset-color">Avocado</span>
+              </button>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-theme-preset="harvest" | DSThemeSwitch.setPreset("harvest")</div>
+        </div>
+
+        <!-- Brand Colors -->
+        <div class="preview-card">
+          <div class="preview-body" data-ds-theme-switch>
+            <div class="preview-label">Brand Colors (Independent Override)</div>
+            <p style="font-size:0.8125rem; color:var(--ds-text-muted); margin-bottom:1rem;">Override just the primary color without changing the theme preset. Set via <code>data-ds-brand</code> on <code>&lt;html&gt;</code>.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem;" id="brand-colors-grid">
+              <button class="brand-color-btn active" data-ds-brand-value="blue" title="Blue">
+                <span style="background:#2563eb;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="amber" title="Amber">
+                <span style="background:#d97706;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="fuchsia" title="Fuchsia">
+                <span style="background:#c026d3;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="cyan" title="Cyan">
+                <span style="background:#0891b2;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="yellow" title="Yellow">
+                <span style="background:#ca8a04;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="gray" title="Gray">
+                <span style="background:#4b5563;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="pink" title="Pink">
+                <span style="background:#db2777;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="mauve" title="Mauve">
+                <span style="background:#964d6b;"></span>
+              </button>
+              <button class="brand-color-btn" data-ds-brand-value="avocado" title="Avocado">
+                <span style="background:#657134;"></span>
+              </button>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-brand="cyan" | DSThemeSwitch.setBrand("cyan")</div>
+        </div>
+
+        <!-- Dark/Light Mode -->
+        <div class="preview-card">
+          <div class="preview-body" data-ds-theme-switch>
+            <div class="preview-label">Appearance</div>
+            <div style="display:flex; gap:0.5rem;">
+              <button class="ds-btn ds-btn-sm ds-btn-white" data-ds-theme-value="light" style="gap:0.375rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                Light
+              </button>
+              <button class="ds-btn ds-btn-sm ds-btn-white" data-ds-theme-value="dark" style="gap:0.375rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                Dark
+              </button>
+              <button class="ds-btn ds-btn-sm ds-btn-white" data-ds-theme-value="system" style="gap:0.375rem;">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                System
+              </button>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-theme="dark" | DSThemeSwitch.setTheme("dark")</div>
+        </div>
+
+        <!-- Live Preview -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Live Preview</div>
+            <p style="font-size:0.8125rem; color:var(--ds-text-muted); margin-bottom:1rem;">These components update live as you switch themes and brand colors above.</p>
+            <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+              <button class="ds-btn ds-btn-primary">Primary Button</button>
+              <button class="ds-btn ds-btn-outline-primary">Outline</button>
+              <button class="ds-btn ds-btn-soft-primary">Soft</button>
+              <span class="ds-badge ds-badge-primary">Badge</span>
+              <span class="ds-badge ds-badge-soft-primary">Soft Badge</span>
+            </div>
+            <div style="max-width:320px; margin-bottom:1rem;">
+              <div class="ds-progress" style="margin-bottom:0.5rem;"><div class="ds-progress-bar" style="width:60%"></div></div>
+              <input type="text" class="ds-input" placeholder="Themed input..." style="margin-bottom:0.5rem;">
+              <label class="ds-switch" style="margin-bottom:0.5rem;"><input type="checkbox" class="ds-switch-input" checked> Themed switch</label>
+            </div>
+            <div class="ds-tabs" data-ds-tabs style="max-width:320px;">
+              <button class="ds-tab active" data-ds-tab="#live-tab-1">Tab 1</button>
+              <button class="ds-tab" data-ds-tab="#live-tab-2">Tab 2</button>
+              <button class="ds-tab" data-ds-tab="#live-tab-3">Tab 3</button>
+            </div>
+            <div class="ds-tab-content">
+              <div id="live-tab-1" class="ds-tab-pane active"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Active tab content with themed underline.</p></div>
+              <div id="live-tab-2" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Second tab pane.</p></div>
+              <div id="live-tab-3" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Third tab pane.</p></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== BUTTONS ==================== -->
+      <section id="buttons" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Buttons</h2>
+          <p>Solid, outline, soft, ghost, and link variants across multiple sizes.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Solid</div>
+            <div class="preview-row">
+              <button class="ds-btn ds-btn-primary">Primary</button>
+              <button class="ds-btn ds-btn-secondary">Secondary</button>
+              <button class="ds-btn ds-btn-success">Success</button>
+              <button class="ds-btn ds-btn-danger">Danger</button>
+              <button class="ds-btn ds-btn-warning">Warning</button>
+              <button class="ds-btn ds-btn-dark">Dark</button>
+              <button class="ds-btn ds-btn-white">White</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Outline</div>
+            <div class="preview-row">
+              <button class="ds-btn ds-btn-outline-primary">Primary</button>
+              <button class="ds-btn ds-btn-outline-secondary">Secondary</button>
+              <button class="ds-btn ds-btn-outline-success">Success</button>
+              <button class="ds-btn ds-btn-outline-danger">Danger</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Soft</div>
+            <div class="preview-row">
+              <button class="ds-btn ds-btn-soft-primary">Primary</button>
+              <button class="ds-btn ds-btn-soft-success">Success</button>
+              <button class="ds-btn ds-btn-soft-danger">Danger</button>
+              <button class="ds-btn ds-btn-soft-warning">Warning</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Ghost &amp; Link</div>
+            <div class="preview-row">
+              <button class="ds-btn ds-btn-ghost">Ghost</button>
+              <button class="ds-btn ds-btn-link">Link button</button>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-btn .ds-btn-{variant}</div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Sizes</div>
+            <div class="preview-row" style="align-items: flex-end;">
+              <button class="ds-btn ds-btn-primary ds-btn-xs">Extra Small</button>
+              <button class="ds-btn ds-btn-primary ds-btn-sm">Small</button>
+              <button class="ds-btn ds-btn-primary">Default</button>
+              <button class="ds-btn ds-btn-primary ds-btn-lg">Large</button>
+              <button class="ds-btn ds-btn-primary ds-btn-xl">Extra Large</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Icon, Loading &amp; Disabled</div>
+            <div class="preview-row">
+              <button class="ds-btn ds-btn-primary ds-btn-icon">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="ds-btn ds-btn-primary ds-btn-icon ds-btn-sm">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="ds-btn ds-btn-primary ds-btn-loading">Loading</button>
+              <button class="ds-btn ds-btn-primary" disabled>Disabled</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Button Group</div>
+            <div class="ds-btn-group">
+              <button class="ds-btn ds-btn-secondary">Year</button>
+              <button class="ds-btn ds-btn-secondary">Month</button>
+              <button class="ds-btn ds-btn-secondary">Day</button>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-btn-xs | .ds-btn-sm | .ds-btn-lg | .ds-btn-xl</div>
+        </div>
+      </section>
+
+      <!-- ==================== BADGES ==================== -->
+      <section id="badges" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Badges</h2>
+          <p>Inline labels for status, counts, and tags.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Solid</div>
+            <div class="preview-row">
+              <span class="ds-badge ds-badge-primary">Primary</span>
+              <span class="ds-badge ds-badge-success">Success</span>
+              <span class="ds-badge ds-badge-danger">Danger</span>
+              <span class="ds-badge ds-badge-warning">Warning</span>
+              <span class="ds-badge ds-badge-info">Info</span>
+              <span class="ds-badge ds-badge-dark">Dark</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Soft</div>
+            <div class="preview-row">
+              <span class="ds-badge ds-badge-soft-primary">Primary</span>
+              <span class="ds-badge ds-badge-soft-success">Success</span>
+              <span class="ds-badge ds-badge-soft-danger">Danger</span>
+              <span class="ds-badge ds-badge-soft-warning">Warning</span>
+              <span class="ds-badge ds-badge-soft-info">Info</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Outline &amp; Dot</div>
+            <div class="preview-row">
+              <span class="ds-badge ds-badge-outline-primary">Outline</span>
+              <span class="ds-badge ds-badge-soft-success ds-badge-dot">Online</span>
+              <span class="ds-badge ds-badge-soft-danger ds-badge-dot">Offline</span>
+              <span class="ds-badge ds-badge-soft-primary ds-badge-lg">Large</span>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-badge .ds-badge-{variant} | .ds-badge-soft-{variant}</div>
+        </div>
+      </section>
+
+      <!-- ==================== ALERTS ==================== -->
+      <section id="alerts" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Alerts</h2>
+          <p>Contextual feedback messages with dismiss support.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="ds-alert ds-alert-primary" data-ds-removable>
+              <div class="ds-alert-body">
+                <div class="ds-alert-title">Heads up!</div>
+                This is a primary alert with important context about the current action.
+              </div>
+              <button class="ds-alert-dismiss" data-ds-remove-element>&times;</button>
+            </div>
+            <div class="ds-alert ds-alert-success" data-ds-removable>
+              <div class="ds-alert-body">Your changes have been saved successfully.</div>
+              <button class="ds-alert-dismiss" data-ds-remove-element>&times;</button>
+            </div>
+            <div class="ds-alert ds-alert-danger">
+              <div class="ds-alert-body">
+                <div class="ds-alert-title">Error</div>
+                Something went wrong while processing your request.
+              </div>
+            </div>
+            <div class="ds-alert ds-alert-warning">
+              <div class="ds-alert-body">Review the highlighted fields before submitting.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body" style="display: flex; flex-direction: column; gap: 0.75rem;">
+            <div class="preview-label">Border Accent</div>
+            <div class="ds-alert ds-alert-border ds-alert-primary">
+              <div class="ds-alert-body">Informational alert with left border accent.</div>
+            </div>
+            <div class="ds-alert ds-alert-border ds-alert-success">
+              <div class="ds-alert-body">Success message with left border accent.</div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-alert .ds-alert-{variant} | .ds-alert-border</div>
+        </div>
+      </section>
+
+      <!-- ==================== AVATARS ==================== -->
+      <section id="avatars" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Avatars</h2>
+          <p>User representation with sizes, status, and grouping.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Sizes</div>
+            <div class="preview-row" style="align-items: flex-end;">
+              <span class="ds-avatar ds-avatar-xs" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">XS</span>
+              <span class="ds-avatar ds-avatar-sm" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">SM</span>
+              <span class="ds-avatar" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">MD</span>
+              <span class="ds-avatar ds-avatar-lg" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">LG</span>
+              <span class="ds-avatar ds-avatar-xl" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">XL</span>
+              <span class="ds-avatar ds-avatar-2xl" style="background:var(--ds-primary-100);color:var(--ds-primary-700);">2X</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Status Indicators</div>
+            <div class="preview-row">
+              <span class="ds-avatar ds-avatar-status ds-avatar-status-online" style="background:var(--ds-success-100);color:var(--ds-success-700);">JD</span>
+              <span class="ds-avatar ds-avatar-status ds-avatar-status-away" style="background:var(--ds-warning-100);color:var(--ds-warning-700);">AB</span>
+              <span class="ds-avatar ds-avatar-status ds-avatar-status-busy" style="background:var(--ds-danger-100);color:var(--ds-danger-700);">CD</span>
+              <span class="ds-avatar ds-avatar-status ds-avatar-status-offline" style="background:var(--ds-gray-200);color:var(--ds-gray-600);">EF</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Avatar Group</div>
+            <div class="ds-avatar-group">
+              <span class="ds-avatar" style="background:var(--ds-primary-200);color:var(--ds-primary-700);">A</span>
+              <span class="ds-avatar" style="background:var(--ds-success-100);color:var(--ds-success-700);">B</span>
+              <span class="ds-avatar" style="background:var(--ds-warning-100);color:var(--ds-warning-700);">C</span>
+              <span class="ds-avatar" style="background:var(--ds-danger-100);color:var(--ds-danger-700);">D</span>
+              <span class="ds-avatar" style="background:var(--ds-gray-200);color:var(--ds-gray-600);">+3</span>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-avatar .ds-avatar-{size} | .ds-avatar-status-{state}</div>
+        </div>
+      </section>
+
+      <!-- ==================== CARDS ==================== -->
+      <section id="cards" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Cards</h2>
+          <p>Flexible content containers with header, body, and footer sections.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-grid">
+              <div class="ds-card ds-card-shadow">
+                <div class="ds-card-body">
+                  <h5 class="ds-card-title">Simple Card</h5>
+                  <p class="ds-card-text">A minimal card with body content and a subtle shadow elevation.</p>
+                  <a href="#" class="ds-card-link" style="display:inline-block; margin-top:0.75rem;">Learn more &rarr;</a>
+                </div>
+              </div>
+
+              <div class="ds-card">
+                <div class="ds-card-header">
+                  <h6 style="font-weight:600; font-size: 0.875rem;">Featured</h6>
+                </div>
+                <div class="ds-card-body">
+                  <p class="ds-card-text" style="margin-top:0;">Card with header and footer sections for structured content.</p>
+                </div>
+                <div class="ds-card-footer" style="display:flex; gap:0.5rem;">
+                  <button class="ds-btn ds-btn-primary ds-btn-sm">Save</button>
+                  <button class="ds-btn ds-btn-secondary ds-btn-sm">Cancel</button>
+                </div>
+              </div>
+
+              <div class="ds-card ds-card-hover" style="cursor: pointer;">
+                <div class="ds-card-body" style="text-align:center; padding:1.75rem;">
+                  <div style="width:3rem; height:3rem; border-radius:0.75rem; background:var(--ds-primary-50); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--ds-primary-600)" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </div>
+                  <h5 class="ds-card-title">Interactive</h5>
+                  <p class="ds-card-subtitle">Hover to see elevation</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-card | .ds-card-shadow | .ds-card-hover</div>
+        </div>
+      </section>
+
+      <!-- ==================== FORMS ==================== -->
+      <section id="forms" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Form Controls</h2>
+          <p>Inputs, selects, checkboxes, switches, and validation states.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div style="max-width:420px;">
+              <div class="ds-form-group">
+                <label class="ds-label ds-label-required">Email</label>
+                <input type="email" class="ds-input" placeholder="you@example.com">
+                <p class="ds-form-help">We'll never share your email.</p>
+              </div>
+
+              <div class="ds-form-group">
+                <label class="ds-label">Password</label>
+                <div class="ds-input-group">
+                  <input type="password" class="ds-input" id="demo-password" placeholder="Enter password">
+                  <button class="ds-input-group-text ds-cursor-pointer" data-ds-toggle-password data-ds-toggle-password-target="#demo-password" style="border-left:0;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+                <div data-ds-strong-password data-ds-strong-password-target="#demo-password" style="margin-top:0.375rem;">
+                  <div class="ds-progress ds-progress-sm" style="margin-bottom:0.125rem;">
+                    <div class="ds-progress-bar" data-ds-strength-bar style="width:0%"></div>
+                  </div>
+                  <small data-ds-strength-label style="font-size:0.6875rem; color:var(--ds-gray-400);"></small>
+                </div>
+              </div>
+
+              <div class="ds-form-group">
+                <label class="ds-label">Select</label>
+                <select class="ds-select-native">
+                  <option value="">Choose an option...</option>
+                  <option>Option 1</option>
+                  <option>Option 2</option>
+                  <option>Option 3</option>
+                </select>
+              </div>
+
+              <div class="ds-form-group">
+                <label class="ds-label">Textarea</label>
+                <textarea class="ds-textarea" data-ds-textarea-auto-height placeholder="Auto-growing textarea..." style="min-height:4rem;"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Validation States</div>
+            <div style="max-width:420px; display:flex; flex-direction:column; gap:1rem;">
+              <div>
+                <input type="text" class="ds-input ds-input-success" value="Valid input">
+                <p class="ds-form-success">Looks good!</p>
+              </div>
+              <div>
+                <input type="text" class="ds-input ds-input-error" value="Invalid input">
+                <p class="ds-form-error">This field is required.</p>
+              </div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Sizes</div>
+            <div style="max-width:420px; display:flex; flex-direction:column; gap:0.5rem;">
+              <input type="text" class="ds-input ds-input-sm" placeholder="Small input">
+              <input type="text" class="ds-input" placeholder="Default input">
+              <input type="text" class="ds-input ds-input-lg" placeholder="Large input">
+            </div>
+          </div>
+          <div class="preview-footer">.ds-input | .ds-input-sm | .ds-input-lg | .ds-input-error | .ds-input-success</div>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-split">
+              <div>
+                <div class="preview-label">Checkboxes</div>
+                <div style="display:flex; flex-direction:column; gap:0.625rem;">
+                  <label class="ds-checkbox"><input type="checkbox" class="ds-check-input" checked> Checked option</label>
+                  <label class="ds-checkbox"><input type="checkbox" class="ds-check-input"> Unchecked option</label>
+                  <label class="ds-checkbox"><input type="checkbox" class="ds-check-input" disabled> Disabled option</label>
+                </div>
+              </div>
+              <div>
+                <div class="preview-label">Radio Buttons</div>
+                <div style="display:flex; flex-direction:column; gap:0.625rem;">
+                  <label class="ds-radio"><input type="radio" name="demo-radio" class="ds-check-input" checked> Option A</label>
+                  <label class="ds-radio"><input type="radio" name="demo-radio" class="ds-check-input"> Option B</label>
+                  <label class="ds-radio"><input type="radio" name="demo-radio" class="ds-check-input"> Option C</label>
+                </div>
+              </div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Switches</div>
+            <div style="display:flex; gap:2rem;">
+              <label class="ds-switch"><input type="checkbox" class="ds-switch-input" checked> Notifications</label>
+              <label class="ds-switch"><input type="checkbox" class="ds-switch-input"> Marketing</label>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Number Input</div>
+            <div style="max-width:180px;">
+              <div class="ds-input-group" data-ds-input-number>
+                <button class="ds-input-group-text ds-cursor-pointer" data-ds-input-number-decrement>&minus;</button>
+                <input type="number" class="ds-input" style="text-align:center" value="5" min="0" max="100">
+                <button class="ds-input-group-text ds-cursor-pointer" data-ds-input-number-increment>+</button>
+              </div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">PIN Input</div>
+            <div style="display:flex; gap:0.5rem;" data-ds-pin-input>
+              <input type="text" class="ds-input" style="width:2.75rem; text-align:center; padding:0.5rem;">
+              <input type="text" class="ds-input" style="width:2.75rem; text-align:center; padding:0.5rem;">
+              <input type="text" class="ds-input" style="width:2.75rem; text-align:center; padding:0.5rem;">
+              <input type="text" class="ds-input" style="width:2.75rem; text-align:center; padding:0.5rem;">
+            </div>
+          </div>
+          <div class="preview-footer">.ds-check-input | .ds-switch-input | data-ds-input-number | data-ds-pin-input</div>
+        </div>
+      </section>
+
+      <!-- ==================== TABLE ==================== -->
+      <section id="tables" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Tables</h2>
+          <p>Data tables with hover, striped, and compact variants.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body" style="padding:0;">
+            <div class="ds-table-wrapper" style="border:0; border-radius:0;">
+              <table class="ds-table ds-table-hover">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Email</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span class="ds-avatar ds-avatar-sm" style="background:var(--ds-primary-100);color:var(--ds-primary-700); font-size:0.6875rem;">JD</span>
+                        <span style="font-weight:500;">John Doe</span>
+                      </div>
+                    </td>
+                    <td>Engineer</td>
+                    <td><span class="ds-badge ds-badge-soft-success ds-badge-dot">Active</span></td>
+                    <td style="color:var(--ds-gray-500);">john@example.com</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span class="ds-avatar ds-avatar-sm" style="background:var(--ds-warning-100);color:var(--ds-warning-700); font-size:0.6875rem;">AS</span>
+                        <span style="font-weight:500;">Alice Smith</span>
+                      </div>
+                    </td>
+                    <td>Designer</td>
+                    <td><span class="ds-badge ds-badge-soft-warning ds-badge-dot">Away</span></td>
+                    <td style="color:var(--ds-gray-500);">alice@example.com</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span class="ds-avatar ds-avatar-sm" style="background:var(--ds-danger-100);color:var(--ds-danger-700); font-size:0.6875rem;">BW</span>
+                        <span style="font-weight:500;">Bob Wilson</span>
+                      </div>
+                    </td>
+                    <td>Manager</td>
+                    <td><span class="ds-badge ds-badge-soft-danger ds-badge-dot">Busy</span></td>
+                    <td style="color:var(--ds-gray-500);">bob@example.com</td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <div style="display:flex; align-items:center; gap:0.5rem;">
+                        <span class="ds-avatar ds-avatar-sm" style="background:var(--ds-gray-100);color:var(--ds-gray-600); font-size:0.6875rem;">CL</span>
+                        <span style="font-weight:500;">Carol Lee</span>
+                      </div>
+                    </td>
+                    <td>Developer</td>
+                    <td><span class="ds-badge ds-badge-soft-success ds-badge-dot">Active</span></td>
+                    <td style="color:var(--ds-gray-500);">carol@example.com</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PROGRESS ==================== -->
+      <section id="progress" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Progress &amp; Spinners</h2>
+          <p>Progress bars, loading spinners, and skeleton placeholders.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Progress Bars</div>
+            <div style="display:flex; flex-direction:column; gap:0.75rem; max-width:420px;">
+              <div class="ds-progress"><div class="ds-progress-bar" style="width:25%"></div></div>
+              <div class="ds-progress"><div class="ds-progress-bar ds-progress-bar-success" style="width:50%"></div></div>
+              <div class="ds-progress"><div class="ds-progress-bar ds-progress-bar-warning" style="width:75%"></div></div>
+              <div class="ds-progress ds-progress-labeled"><div class="ds-progress-bar" style="width:65%">65%</div></div>
+              <div class="ds-progress ds-progress-striped ds-progress-animated"><div class="ds-progress-bar" style="width:80%"></div></div>
+              <div class="ds-progress ds-progress-indeterminate"><div class="ds-progress-bar"></div></div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Spinners</div>
+            <div class="preview-row" style="gap:1rem;">
+              <span class="ds-spinner ds-spinner-sm" style="color:var(--ds-primary-600)"></span>
+              <span class="ds-spinner" style="color:var(--ds-primary-600)"></span>
+              <span class="ds-spinner ds-spinner-lg" style="color:var(--ds-primary-600)"></span>
+              <span class="ds-spinner-grow" style="color:var(--ds-primary-600)"></span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Skeleton Loader</div>
+            <div style="max-width:320px; padding:1rem; border:1px solid var(--ds-gray-200); border-radius:0.5rem;">
+              <div style="display:flex; gap:0.75rem; align-items:center; margin-bottom:0.75rem;">
+                <div class="ds-skeleton ds-skeleton-avatar"></div>
+                <div style="flex:1;">
+                  <div class="ds-skeleton ds-skeleton-text" style="width:40%"></div>
+                  <div class="ds-skeleton ds-skeleton-text" style="width:65%"></div>
+                </div>
+              </div>
+              <div class="ds-skeleton ds-skeleton-heading"></div>
+              <div class="ds-skeleton ds-skeleton-text"></div>
+              <div class="ds-skeleton ds-skeleton-text" style="width:80%"></div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-progress | .ds-spinner | .ds-skeleton</div>
+        </div>
+      </section>
+
+      <!-- ==================== DROPDOWNS ==================== -->
+      <section id="dropdowns" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Dropdowns</h2>
+          <p>Contextual menus with click and hover triggers.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-row" style="gap:1rem;">
+              <div class="ds-dropdown" data-ds-dropdown>
+                <button class="ds-btn ds-btn-primary ds-dropdown-toggle ds-dropdown-toggle-chevron">Actions</button>
+                <div class="ds-dropdown-menu" style="margin-top:4px;">
+                  <div class="ds-dropdown-header">Manage</div>
+                  <button class="ds-dropdown-item">
+                    <svg class="ds-dropdown-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                    Edit
+                  </button>
+                  <button class="ds-dropdown-item">
+                    <svg class="ds-dropdown-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                    Duplicate
+                  </button>
+                  <div class="ds-dropdown-divider"></div>
+                  <button class="ds-dropdown-item" style="color:var(--ds-danger-600);">
+                    <svg class="ds-dropdown-item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                    Delete
+                  </button>
+                </div>
+              </div>
+
+              <div class="ds-dropdown" data-ds-dropdown style="--trigger:hover;">
+                <button class="ds-btn ds-btn-white ds-dropdown-toggle ds-dropdown-toggle-chevron">Hover me</button>
+                <div class="ds-dropdown-menu" style="margin-top:4px;">
+                  <button class="ds-dropdown-item">Profile</button>
+                  <button class="ds-dropdown-item">Settings</button>
+                  <button class="ds-dropdown-item">Sign out</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-dropdown | --trigger: click | hover</div>
+        </div>
+      </section>
+
+      <!-- ==================== TABS ==================== -->
+      <section id="tabs" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Tabs</h2>
+          <p>Underline and pill-style tab navigation with keyboard support.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Underline</div>
+            <div class="ds-tabs" data-ds-tabs>
+              <button class="ds-tab active" data-ds-tab="#tab-1">Overview</button>
+              <button class="ds-tab" data-ds-tab="#tab-2">Features</button>
+              <button class="ds-tab" data-ds-tab="#tab-3">Pricing</button>
+              <button class="ds-tab disabled">Disabled</button>
+            </div>
+            <div class="ds-tab-content">
+              <div id="tab-1" class="ds-tab-pane active">
+                <p style="font-size:0.8125rem; color:var(--ds-gray-500);">This is the overview tab content. Navigate using the tabs above or arrow keys.</p>
+              </div>
+              <div id="tab-2" class="ds-tab-pane">
+                <p style="font-size:0.8125rem; color:var(--ds-gray-500);">Features tab: Describe your product features here.</p>
+              </div>
+              <div id="tab-3" class="ds-tab-pane">
+                <p style="font-size:0.8125rem; color:var(--ds-gray-500);">Pricing tab: Display plans and pricing tiers.</p>
+              </div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Segmented / Pill</div>
+            <div class="ds-tabs ds-tabs-pill" data-ds-tabs style="display:inline-flex;">
+              <button class="ds-tab active" data-ds-tab="#pill-1">All</button>
+              <button class="ds-tab" data-ds-tab="#pill-2">Active</button>
+              <button class="ds-tab" data-ds-tab="#pill-3">Archived</button>
+            </div>
+            <div class="ds-tab-content">
+              <div id="pill-1" class="ds-tab-pane active"><p style="font-size:0.8125rem; color:var(--ds-gray-500);">All items displayed.</p></div>
+              <div id="pill-2" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-gray-500);">Active items only.</p></div>
+              <div id="pill-3" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-gray-500);">Archived items shown.</p></div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-tabs | .ds-tabs-pill | data-ds-tabs</div>
+        </div>
+      </section>
+
+      <!-- ==================== ACCORDION ==================== -->
+      <section id="accordion" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Accordion</h2>
+          <p>Collapsible content panels with animated height transitions.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="ds-accordion" data-ds-accordion style="max-width:500px;">
+              <div class="ds-accordion-item active">
+                <button class="ds-accordion-toggle">
+                  What is this design system?
+                  <svg class="ds-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="ds-accordion-body">
+                  <div class="ds-accordion-content">
+                    A portable, zero-dependency design system built with vanilla JavaScript and CSS. It provides interactive components that auto-initialize via data attributes and work in any environment.
+                  </div>
+                </div>
+              </div>
+              <div class="ds-accordion-item">
+                <button class="ds-accordion-toggle">
+                  How do I use it in my project?
+                  <svg class="ds-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="ds-accordion-body">
+                  <div class="ds-accordion-content">
+                    Include the CSS and JS files. Components auto-initialize via <code>data-ds-*</code> attributes. For SPAs, call <code>DesignSystem.reinit()</code> after DOM updates.
+                  </div>
+                </div>
+              </div>
+              <div class="ds-accordion-item">
+                <button class="ds-accordion-toggle">
+                  Does it support dark mode?
+                  <svg class="ds-accordion-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+                </button>
+                <div class="ds-accordion-body">
+                  <div class="ds-accordion-content">
+                    Yes. Set <code>data-ds-theme="dark"</code> on the HTML element. The theme switch plugin handles persistence via localStorage automatically.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-accordion | .ds-accordion-flush | data-ds-accordion-always-open</div>
+        </div>
+      </section>
+
+      <!-- ==================== MODAL & OFFCANVAS ==================== -->
+      <section id="overlays" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Modal &amp; Offcanvas</h2>
+          <p>Overlay dialogs and side drawers with focus trapping and keyboard dismiss.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-row" style="gap:0.75rem;">
+              <button class="ds-btn ds-btn-primary" data-ds-modal-target="#demo-modal">Open Modal</button>
+              <button class="ds-btn ds-btn-white" data-ds-offcanvas-target="#demo-offcanvas">Open Side Panel</button>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-modal | data-ds-offcanvas</div>
+        </div>
+
+        <!-- Modal -->
+        <div id="demo-modal" class="ds-modal" data-ds-modal>
+          <div class="ds-modal-dialog">
+            <div class="ds-modal-header">
+              <h5 class="ds-modal-title">Confirm Action</h5>
+              <button class="ds-modal-close" data-ds-modal-close>&times;</button>
+            </div>
+            <div class="ds-modal-body">
+              <p>Are you sure you want to proceed? This action supports backdrop click and <kbd>Esc</kbd> to dismiss.</p>
+            </div>
+            <div class="ds-modal-footer">
+              <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-modal-close>Cancel</button>
+              <button class="ds-btn ds-btn-primary ds-btn-sm" data-ds-modal-close>Confirm</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Offcanvas -->
+        <div id="demo-offcanvas" class="ds-offcanvas ds-offcanvas-end" data-ds-offcanvas>
+          <div class="ds-offcanvas-header">
+            <h5 class="ds-offcanvas-title">Side Panel</h5>
+            <button class="ds-modal-close" data-ds-offcanvas-close>&times;</button>
+          </div>
+          <div class="ds-offcanvas-body">
+            <p style="font-size:0.8125rem; color:var(--ds-gray-500); margin-bottom:1.5rem;">A slide-in panel for secondary content, forms, or navigation.</p>
+            <div class="ds-form-group">
+              <label class="ds-label">Name</label>
+              <input type="text" class="ds-input" placeholder="Enter name">
+            </div>
+            <div class="ds-form-group">
+              <label class="ds-label">Email</label>
+              <input type="email" class="ds-input" placeholder="Enter email">
+            </div>
+            <button class="ds-btn ds-btn-primary ds-btn-block">Save Changes</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOOLTIPS ==================== -->
+      <section id="tooltips" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Tooltips</h2>
+          <p>Hover hints with four placement directions.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-row" style="gap:0.75rem;">
+              <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-tooltip="Tooltip on top" data-ds-tooltip-placement="top">Top</button>
+              <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-tooltip="Tooltip on right" data-ds-tooltip-placement="right">Right</button>
+              <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-tooltip="Tooltip on bottom" data-ds-tooltip-placement="bottom">Bottom</button>
+              <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-tooltip="Tooltip on left" data-ds-tooltip-placement="left">Left</button>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-tooltip="text" | data-ds-tooltip-placement</div>
+        </div>
+      </section>
+
+      <!-- ==================== TOASTS ==================== -->
+      <section id="toasts" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Toast Notifications</h2>
+          <p>Programmatic alerts with auto-dismiss and positioning.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-row" style="gap:0.75rem;">
+              <button class="ds-btn ds-btn-soft-success ds-btn-sm" id="toast-success">Success</button>
+              <button class="ds-btn ds-btn-soft-danger ds-btn-sm" id="toast-error">Error</button>
+              <button class="ds-btn ds-btn-soft-warning ds-btn-sm" id="toast-warning">Warning</button>
+              <button class="ds-btn ds-btn-soft-primary ds-btn-sm" id="toast-info">Info</button>
+            </div>
+          </div>
+          <div class="preview-footer">DSToast.success(msg) | .error() | .warning() | .info()</div>
+        </div>
+      </section>
+
+      <!-- ==================== STEPPER ==================== -->
+      <section id="stepper" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Stepper</h2>
+          <p>Multi-step wizard with visual progress indicators.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div data-ds-stepper style="max-width:500px;">
+              <div class="ds-stepper" style="margin-bottom:1.5rem;">
+                <div class="ds-stepper-item active">
+                  <div class="ds-stepper-icon">1</div>
+                  <div class="ds-stepper-label">Account</div>
+                </div>
+                <div class="ds-stepper-line"></div>
+                <div class="ds-stepper-item">
+                  <div class="ds-stepper-icon">2</div>
+                  <div class="ds-stepper-label">Details</div>
+                </div>
+                <div class="ds-stepper-line"></div>
+                <div class="ds-stepper-item">
+                  <div class="ds-stepper-icon">3</div>
+                  <div class="ds-stepper-label">Review</div>
+                </div>
+              </div>
+
+              <div class="ds-stepper-content-item">
+                <div style="padding:1.25rem; border:1px solid var(--ds-gray-200); border-radius:0.5rem;">
+                  <p style="font-size:0.8125rem; font-weight:500; margin-bottom:1rem;">Step 1: Create your account</p>
+                  <div class="ds-form-group">
+                    <label class="ds-label">Username</label>
+                    <input type="text" class="ds-input" placeholder="Choose a username">
+                  </div>
+                  <div style="display:flex; justify-content:flex-end;">
+                    <button class="ds-btn ds-btn-primary ds-btn-sm" data-ds-stepper-next>Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-stepper-content-item" style="display:none;">
+                <div style="padding:1.25rem; border:1px solid var(--ds-gray-200); border-radius:0.5rem;">
+                  <p style="font-size:0.8125rem; font-weight:500; margin-bottom:1rem;">Step 2: Add your details</p>
+                  <div class="ds-form-group">
+                    <label class="ds-label">Full Name</label>
+                    <input type="text" class="ds-input" placeholder="Enter your name">
+                  </div>
+                  <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
+                    <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-stepper-prev>Back</button>
+                    <button class="ds-btn ds-btn-primary ds-btn-sm" data-ds-stepper-next>Continue</button>
+                  </div>
+                </div>
+              </div>
+              <div class="ds-stepper-content-item" style="display:none;">
+                <div style="padding:1.5rem; border:1px solid var(--ds-gray-200); border-radius:0.5rem; text-align:center;">
+                  <div style="width:2.5rem; height:2.5rem; border-radius:9999px; background:var(--ds-success-100); display:inline-flex; align-items:center; justify-content:center; margin-bottom:0.75rem;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--ds-success-600)" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+                  </div>
+                  <p style="font-size:0.8125rem; font-weight:500; margin-bottom:0.25rem;">All done!</p>
+                  <p style="font-size:0.8125rem; color:var(--ds-gray-500); margin-bottom:1rem;">Review and submit your information.</p>
+                  <div style="display:flex; justify-content:center; gap:0.5rem;">
+                    <button class="ds-btn ds-btn-white ds-btn-sm" data-ds-stepper-prev>Back</button>
+                    <button class="ds-btn ds-btn-success ds-btn-sm" data-ds-stepper-finish>Submit</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">data-ds-stepper | data-ds-stepper-next | data-ds-stepper-prev</div>
+        </div>
+      </section>
+
+      <!-- ==================== NAVIGATION ==================== -->
+      <section id="navigation" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Pagination &amp; Breadcrumbs</h2>
+          <p>Page navigation and path indicators.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Breadcrumb</div>
+            <nav class="ds-breadcrumb" style="margin-bottom:1.25rem;">
+              <a href="#" class="ds-breadcrumb-item">Home</a>
+              <span class="ds-breadcrumb-separator">/</span>
+              <a href="#" class="ds-breadcrumb-item">Products</a>
+              <span class="ds-breadcrumb-separator">/</span>
+              <span class="ds-breadcrumb-item active">Details</span>
+            </nav>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Pagination</div>
+            <nav class="ds-pagination">
+              <button class="ds-page-item" disabled>&laquo;</button>
+              <button class="ds-page-item active">1</button>
+              <button class="ds-page-item">2</button>
+              <button class="ds-page-item">3</button>
+              <button class="ds-page-item" style="border:none; background:none; min-width:auto; cursor:default;">...</button>
+              <button class="ds-page-item">12</button>
+              <button class="ds-page-item">&raquo;</button>
+            </nav>
+          </div>
+          <div class="preview-footer">.ds-breadcrumb | .ds-pagination | .ds-page-item</div>
+        </div>
+      </section>
+
+      <!-- ==================== LIST GROUP & TIMELINE ==================== -->
+      <section id="list-group" class="comp-section">
+        <div class="comp-section-header">
+          <h2>List Group &amp; Timeline</h2>
+          <p>Grouped content lists and activity feed timelines.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-split">
+              <div>
+                <div class="preview-label">List Group</div>
+                <div class="ds-list-group">
+                  <a href="#" class="ds-list-group-item active">
+                    <span style="flex:1;">Dashboard</span>
+                  </a>
+                  <a href="#" class="ds-list-group-item">
+                    <span style="flex:1;">Messages</span>
+                    <span class="ds-badge ds-badge-primary" style="font-size:0.6875rem;">3</span>
+                  </a>
+                  <a href="#" class="ds-list-group-item">Settings</a>
+                  <a href="#" class="ds-list-group-item">Profile</a>
+                </div>
+              </div>
+
+              <div>
+                <div class="preview-label">Timeline</div>
+                <div class="ds-timeline">
+                  <div class="ds-timeline-item">
+                    <div class="ds-timeline-marker"></div>
+                    <div class="ds-timeline-title">Created</div>
+                    <div class="ds-timeline-time">2h ago</div>
+                    <div class="ds-timeline-content">Project initialized.</div>
+                  </div>
+                  <div class="ds-timeline-item">
+                    <div class="ds-timeline-marker ds-timeline-marker-success"></div>
+                    <div class="ds-timeline-title">Tests Passed</div>
+                    <div class="ds-timeline-time">1h ago</div>
+                  </div>
+                  <div class="ds-timeline-item">
+                    <div class="ds-timeline-marker ds-timeline-marker-warning"></div>
+                    <div class="ds-timeline-title">Review Pending</div>
+                    <div class="ds-timeline-time">30m ago</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-list-group | .ds-timeline</div>
+        </div>
+      </section>
+
+      <!-- ==================== TYPOGRAPHY ==================== -->
+      <section id="typography" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Typography</h2>
+          <p>Type scale, code blocks, and keyboard indicators.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Headings</div>
+            <div style="display:flex; flex-direction:column; gap:0.25rem; margin-bottom:1.25rem;">
+              <h1 style="font-size:2.25rem;">Heading 1</h1>
+              <h2 style="font-size:1.875rem;">Heading 2</h2>
+              <h3 style="font-size:1.5rem;">Heading 3</h3>
+              <h4 style="font-size:1.25rem;">Heading 4</h4>
+              <h5 style="font-size:1.125rem;">Heading 5</h5>
+              <h6 style="font-size:1rem;">Heading 6</h6>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Inline Elements</div>
+            <p style="font-size:0.875rem; line-height:1.7; color:var(--ds-gray-600); margin-bottom:0.75rem;">
+              Regular text with <strong>bold</strong>, <em>italic</em>, and <code>inline code</code>. Small <small style="color:var(--ds-gray-400);">muted text</small> for secondary information.
+            </p>
+            <blockquote style="margin-bottom:1rem;">Design is not just what it looks like. Design is how it works.</blockquote>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Code Block</div>
+            <pre><code>function init(options) {
+  const ds = new DesignSystem(options);
+  ds.autoInit();
+  return ds;
+}</code></pre>
+
+            <hr class="preview-divider" style="margin-top:1.25rem;">
+
+            <div class="preview-label">Keyboard</div>
+            <p style="font-size:0.8125rem; color:var(--ds-gray-500);">
+              Press <kbd>Ctrl</kbd> + <kbd>S</kbd> to save &middot; <kbd>Esc</kbd> to dismiss
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== RATINGS ==================== -->
+      <section id="ratings" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Ratings</h2>
+          <p>Star ratings with hover fill, static display, and size variants.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Interactive</div>
+            <div class="ds-rating" id="demo-rating">
+              <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="ds-rating-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+              <span class="ds-rating-label">4 out of 5</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Sizes</div>
+            <div style="display:flex; flex-direction:column; gap:0.75rem;">
+              <div class="ds-rating ds-rating-sm ds-rating-static">
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-label">Small</span>
+              </div>
+              <div class="ds-rating ds-rating-lg ds-rating-static">
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-item active"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></span>
+                <span class="ds-rating-label">Large</span>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-rating | .ds-rating-sm | .ds-rating-lg | .ds-rating-static</div>
+        </div>
+      </section>
+
+      <!-- ==================== LEGENDS ==================== -->
+      <section id="legends" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Legend Indicators</h2>
+          <p>Colored dot indicators for chart legends and status labels.</p>
+        </div>
+
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="ds-legend-group">
+              <span class="ds-legend ds-legend-primary"><span class="ds-legend-dot"></span> Primary</span>
+              <span class="ds-legend ds-legend-success"><span class="ds-legend-dot"></span> Success</span>
+              <span class="ds-legend ds-legend-danger"><span class="ds-legend-dot"></span> Danger</span>
+              <span class="ds-legend ds-legend-warning"><span class="ds-legend-dot"></span> Warning</span>
+              <span class="ds-legend ds-legend-info"><span class="ds-legend-dot"></span> Info</span>
+              <span class="ds-legend ds-legend-dark"><span class="ds-legend-dot"></span> Dark</span>
+              <span class="ds-legend ds-legend-gray"><span class="ds-legend-dot"></span> Gray</span>
+              <span class="ds-legend ds-legend-indigo"><span class="ds-legend-dot"></span> Indigo</span>
+              <span class="ds-legend ds-legend-purple"><span class="ds-legend-dot"></span> Purple</span>
+              <span class="ds-legend ds-legend-pink"><span class="ds-legend-dot"></span> Pink</span>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-legend .ds-legend-{color}</div>
+        </div>
+      </section>
+
+      <!-- ==================== EXTRAS ==================== -->
+      <section id="extras" class="comp-section">
+        <div class="comp-section-header">
+          <h2>Additional Variants</h2>
+          <p>New additions: avatar colors, badge features, floating labels, pill shapes, card accents, circular progress, divider text, and more.</p>
+        </div>
+
+        <!-- Avatar variants -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Avatar Color Variants</div>
+            <div class="preview-row" style="gap:0.5rem; margin-bottom:1rem;">
+              <span class="ds-avatar ds-avatar-primary">AB</span>
+              <span class="ds-avatar ds-avatar-success">CD</span>
+              <span class="ds-avatar ds-avatar-danger">EF</span>
+              <span class="ds-avatar ds-avatar-warning">GH</span>
+              <span class="ds-avatar ds-avatar-info">IJ</span>
+            </div>
+            <div class="preview-row" style="gap:0.5rem; margin-bottom:1rem;">
+              <span class="ds-avatar ds-avatar-soft-primary">AB</span>
+              <span class="ds-avatar ds-avatar-soft-success">CD</span>
+              <span class="ds-avatar ds-avatar-soft-danger">EF</span>
+              <span class="ds-avatar ds-avatar-soft-warning">GH</span>
+              <span class="ds-avatar ds-avatar-soft-info">IJ</span>
+            </div>
+            <div class="preview-row" style="gap:0.5rem; margin-bottom:1rem;">
+              <span class="ds-avatar ds-avatar-outline-primary">AB</span>
+              <span class="ds-avatar ds-avatar-outline-success">CD</span>
+              <span class="ds-avatar ds-avatar-outline-danger">EF</span>
+              <span class="ds-avatar ds-avatar-white ds-avatar-placeholder">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </span>
+              <span class="ds-avatar ds-avatar-square ds-avatar-soft-primary">SQ</span>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Badge Features</div>
+            <div class="preview-row" style="gap:0.75rem; margin-bottom:1rem;">
+              <span class="ds-badge ds-badge-indigo">Indigo</span>
+              <span class="ds-badge ds-badge-purple">Purple</span>
+              <span class="ds-badge ds-badge-pink">Pink</span>
+              <span class="ds-badge ds-badge-teal">Teal</span>
+              <span class="ds-badge ds-badge-white">White</span>
+              <span class="ds-badge ds-badge-xs ds-badge-primary">XS</span>
+            </div>
+            <div class="preview-row" style="gap:0.75rem; margin-bottom:1rem;">
+              <span class="ds-badge ds-badge-soft-primary">Closable <button class="ds-badge-close">&times;</button></span>
+              <span class="ds-badge ds-badge-danger ds-badge-ping" style="width:0.5rem; height:0.5rem; padding:0;"></span>
+              <span style="position:relative; display:inline-block;">
+                <button class="ds-btn ds-btn-white ds-btn-sm">Inbox</button>
+                <span class="ds-badge ds-badge-danger ds-badge-counter">4</span>
+              </span>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-avatar-{color} | .ds-badge-ping | .ds-badge-counter | .ds-badge-close</div>
+        </div>
+
+        <!-- Button variants -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Button Pill &amp; Info</div>
+            <div class="preview-row" style="gap:0.5rem; margin-bottom:1rem;">
+              <button class="ds-btn ds-btn-primary ds-btn-pill">Pill Primary</button>
+              <button class="ds-btn ds-btn-outline-primary ds-btn-pill">Pill Outline</button>
+              <button class="ds-btn ds-btn-info">Info</button>
+              <button class="ds-btn ds-btn-outline-info">Outline Info</button>
+              <button class="ds-btn ds-btn-soft-info">Soft Info</button>
+            </div>
+
+            <div class="preview-label">Vertical Button Group</div>
+            <div class="ds-btn-group-vertical">
+              <button class="ds-btn ds-btn-secondary">Top</button>
+              <button class="ds-btn ds-btn-secondary">Middle</button>
+              <button class="ds-btn ds-btn-secondary">Bottom</button>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-btn-pill | .ds-btn-info | .ds-btn-group-vertical</div>
+        </div>
+
+        <!-- Card accents -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Card Top Border Accent</div>
+            <div class="preview-grid" style="margin-bottom:1rem;">
+              <div class="ds-card ds-card-border-top-primary">
+                <div class="ds-card-body"><p style="font-size:0.8125rem;">Primary accent</p></div>
+              </div>
+              <div class="ds-card ds-card-border-top-success">
+                <div class="ds-card-body"><p style="font-size:0.8125rem;">Success accent</p></div>
+              </div>
+              <div class="ds-card ds-card-border-top-danger">
+                <div class="ds-card-body"><p style="font-size:0.8125rem;">Danger accent</p></div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-card-border-top-{color} | .ds-card-sm | .ds-card-lg</div>
+        </div>
+
+        <!-- Form variants -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div style="max-width:420px;">
+              <div class="preview-label">Filled Input</div>
+              <input type="text" class="ds-input ds-input-filled" placeholder="Gray/filled style" style="margin-bottom:1rem;">
+
+              <div class="preview-label">Underline Input</div>
+              <input type="text" class="ds-input ds-input-underline" placeholder="Underline style" style="margin-bottom:1rem;">
+
+              <div class="preview-label">Pill Input</div>
+              <input type="text" class="ds-input ds-input-pill" placeholder="Rounded pill" style="margin-bottom:1rem;">
+
+              <div class="preview-label">Floating Label</div>
+              <div class="ds-form-floating" style="margin-bottom:1rem;">
+                <input type="email" class="ds-input" id="float-email" placeholder=" ">
+                <label class="ds-label" for="float-email">Email address</label>
+              </div>
+
+              <div class="preview-label">Switch Sizes</div>
+              <div style="display:flex; align-items:center; gap:1.5rem; margin-bottom:1rem;">
+                <label class="ds-switch"><input type="checkbox" class="ds-switch-input ds-switch-input-sm" checked> Small</label>
+                <label class="ds-switch"><input type="checkbox" class="ds-switch-input" checked> Default</label>
+                <label class="ds-switch"><input type="checkbox" class="ds-switch-input ds-switch-input-lg" checked> Large</label>
+              </div>
+
+              <div class="preview-label">Indeterminate Checkbox</div>
+              <label class="ds-checkbox"><input type="checkbox" class="ds-check-input" id="indeterminate-check"> Indeterminate state</label>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-input-filled | .ds-input-underline | .ds-input-pill | .ds-form-floating | .ds-switch-input-sm</div>
+        </div>
+
+        <!-- Progress variants -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div style="max-width:420px;">
+              <div class="preview-label">End Label</div>
+              <div class="ds-progress-end-label" style="margin-bottom:1.25rem;">
+                <div class="ds-progress"><div class="ds-progress-bar" style="width:72%"></div></div>
+                <span class="ds-progress-value">72%</span>
+              </div>
+
+              <div class="preview-label">Segmented</div>
+              <div class="ds-progress ds-progress-segmented" style="margin-bottom:1.25rem;">
+                <div class="ds-progress-bar" style="width:100%"></div>
+                <div class="ds-progress-bar ds-progress-bar-success" style="width:100%"></div>
+                <div class="ds-progress-bar ds-progress-bar-warning" style="width:100%"></div>
+                <div class="ds-progress-bar" style="width:0"></div>
+                <div class="ds-progress-bar" style="width:0"></div>
+              </div>
+
+              <div class="preview-label">Circular</div>
+              <div style="display:flex; gap:1.5rem; align-items:center;">
+                <div class="ds-progress-circle">
+                  <svg width="64" height="64" viewBox="0 0 64 64">
+                    <circle class="ds-progress-circle-track" cx="32" cy="32" r="28" stroke-width="4"/>
+                    <circle class="ds-progress-circle-bar" cx="32" cy="32" r="28" stroke-width="4" stroke-dasharray="175.93" stroke-dashoffset="44"/>
+                  </svg>
+                  <span class="ds-progress-circle-value">75%</span>
+                </div>
+                <div class="ds-progress-circle">
+                  <svg width="48" height="48" viewBox="0 0 48 48">
+                    <circle class="ds-progress-circle-track" cx="24" cy="24" r="20" stroke-width="3"/>
+                    <circle class="ds-progress-circle-bar" cx="24" cy="24" r="20" stroke-width="3" stroke-dasharray="125.66" stroke-dashoffset="62.83" style="stroke:var(--ds-success-500);"/>
+                  </svg>
+                  <span class="ds-progress-circle-value" style="font-size:0.6875rem;">50%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-progress-end-label | .ds-progress-segmented | .ds-progress-circle</div>
+        </div>
+
+        <!-- Divider & Typography extras -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Text Dividers</div>
+            <div style="max-width:420px; margin-bottom:1.25rem;">
+              <div class="ds-divider-text">OR</div>
+              <div class="ds-divider-text ds-divider-text-start" style="margin-top:0.75rem;">Continue with</div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Gradient Text</div>
+            <p class="ds-text-gradient" style="font-size:1.5rem; font-weight:700; margin-bottom:1rem;">Beautiful gradient heading</p>
+
+            <div class="preview-label">Highlight / Mark</div>
+            <p style="font-size:0.875rem; margin-bottom:1rem;">This is <mark>highlighted text</mark> using the mark element.</p>
+
+            <div class="preview-label">Blockquote with Attribution</div>
+            <blockquote class="ds-blockquote-lg">
+              Design is not just what it looks like. Design is how it works.
+              <footer class="ds-blockquote-footer">&mdash; <cite>Steve Jobs</cite></footer>
+            </blockquote>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Link Component</div>
+            <div style="display:flex; gap:1rem; font-size:0.875rem;">
+              <a href="#" class="ds-link">Default link</a>
+              <a href="#" class="ds-link-muted">Muted link</a>
+              <a href="#" class="ds-link ds-link-underline">Underline link</a>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-divider-text | .ds-text-gradient | .ds-mark | .ds-link</div>
+        </div>
+
+        <!-- Tabs card variant + scrollable -->
+        <div class="preview-card">
+          <div class="preview-body">
+            <div class="preview-label">Card Tabs</div>
+            <div class="ds-tabs ds-tabs-card" data-ds-tabs>
+              <button class="ds-tab active" data-ds-tab="#card-tab-1">Home</button>
+              <button class="ds-tab" data-ds-tab="#card-tab-2">Profile</button>
+              <button class="ds-tab" data-ds-tab="#card-tab-3">Settings</button>
+            </div>
+            <div class="ds-tab-content" style="border:1px solid var(--ds-border); border-top:0; border-radius:0 0 0.5rem 0.5rem; padding:1rem; margin-top:-1px;">
+              <div id="card-tab-1" class="ds-tab-pane active"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Card-style tab content area.</p></div>
+              <div id="card-tab-2" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Profile tab content.</p></div>
+              <div id="card-tab-3" class="ds-tab-pane"><p style="font-size:0.8125rem; color:var(--ds-text-muted);">Settings content.</p></div>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Centered &amp; Right-aligned Tabs</div>
+            <div class="ds-tabs ds-tabs-center" style="margin-bottom:1rem;">
+              <button class="ds-tab active">Centered</button>
+              <button class="ds-tab">Tabs</button>
+              <button class="ds-tab">Here</button>
+            </div>
+            <div class="ds-tabs ds-tabs-end">
+              <button class="ds-tab active">Right</button>
+              <button class="ds-tab">Aligned</button>
+              <button class="ds-tab">Tabs</button>
+            </div>
+
+            <hr class="preview-divider">
+
+            <div class="preview-label">Grouped Pagination</div>
+            <nav class="ds-pagination ds-pagination-group">
+              <button class="ds-page-item" disabled>&laquo;</button>
+              <button class="ds-page-item active">1</button>
+              <button class="ds-page-item">2</button>
+              <button class="ds-page-item">3</button>
+              <button class="ds-page-item">&raquo;</button>
+            </nav>
+          </div>
+          <div class="preview-footer">.ds-tabs-card | .ds-tabs-center | .ds-tabs-end | .ds-pagination-group</div>
+        </div>
+
+        <!-- Table variants -->
+        <div class="preview-card">
+          <div class="preview-body" style="padding:0;">
+            <div style="padding:1rem 1.5rem 0;">
+              <div class="preview-label">Bordered Table with Gray Header</div>
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="ds-table ds-table-bordered ds-table-gray-header">
+                <thead>
+                  <tr><th>Product</th><th>Price</th><th>Stock</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Widget A</td><td>$29</td><td class="ds-table-highlight">Low</td></tr>
+                  <tr class="ds-table-highlight"><td>Widget B</td><td>$49</td><td>OK</td></tr>
+                  <tr><td>Widget C</td><td>$19</td><td>High</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="preview-footer">.ds-table-bordered | .ds-table-gray-header | .ds-table-highlight</div>
+        </div>
+      </section>
+
+    </div><!-- /showcase-content -->
+  </div><!-- /showcase-main -->
+</div><!-- /showcase-layout -->
+
+<script type="module" src="js/index.js"></script>
+<script type="module">
+  // Toast demo buttons
+  import { DSToast } from './js/plugins/toast.js';
+  document.getElementById('toast-success')?.addEventListener('click', () => DSToast.success('Changes saved successfully.', { title: 'Success' }));
+  document.getElementById('toast-error')?.addEventListener('click', () => DSToast.error('Something went wrong.', { title: 'Error' }));
+  document.getElementById('toast-warning')?.addEventListener('click', () => DSToast.warning('Your session expires in 5 minutes.'));
+  document.getElementById('toast-info')?.addEventListener('click', () => DSToast.info('A new version is available.'));
+
+  // Set indeterminate checkbox state
+  const indCheck = document.getElementById('indeterminate-check');
+  if (indCheck) indCheck.indeterminate = true;
+
+  // Theme panel toggle button — scroll to themes section
+  document.getElementById('theme-panel-toggle')?.addEventListener('click', () => {
+    document.getElementById('themes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
+  // Active sidebar link tracking
+  const links = document.querySelectorAll('.sidebar-link[href^="#"]');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const active = document.querySelector(`.sidebar-link[href="#${entry.target.id}"]`);
+        if (active) active.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  document.querySelectorAll('.comp-section[id]').forEach(s => observer.observe(s));
+</script>
+</body>
+</html>

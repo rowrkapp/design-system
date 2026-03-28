@@ -1,0 +1,29 @@
+/* ============================================================
+   Olive Theme — Muted green, earthy (Avocado primary)
+   ============================================================ */
+
+[data-ds-theme-preset="olive"] {
+  --ds-primary-50:  var(--ds-brand-avocado-50);
+  --ds-primary-100: var(--ds-brand-avocado-100);
+  --ds-primary-200: var(--ds-brand-avocado-200);
+  --ds-primary-300: var(--ds-brand-avocado-300);
+  --ds-primary-400: var(--ds-brand-avocado-400);
+  --ds-primary-500: var(--ds-brand-avocado-500);
+  --ds-primary-600: var(--ds-brand-avocado-600);
+  --ds-primary-700: var(--ds-brand-avocado-700);
+  --ds-primary-800: var(--ds-brand-avocado-800);
+  --ds-primary-900: var(--ds-brand-avocado-900);
+
+  --ds-bg: #fbfcf8;
+  --ds-bg-subtle: #f5f7f0;
+  --ds-bg-muted: #eaede0;
+}
+
+[data-ds-theme-preset="olive"][data-ds-theme="dark"] {
+  --ds-bg: #14160e;
+  --ds-bg-subtle: #10120a;
+  --ds-bg-muted: #222618;
+  --ds-surface: #1a1e14;
+  --ds-border: #323820;
+  --ds-border-strong: #424a2c;
+}

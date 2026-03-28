@@ -1,0 +1,204 @@
+/* ============================================================
+   Modal / Overlay Component
+   ============================================================ */
+
+/* Backdrop */
+.ds-overlay-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-backdrop);
+  background-color: rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ds-transition-base), visibility var(--ds-transition-base);
+}
+
+.ds-overlay-backdrop.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal wrapper */
+.ds-modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-modal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--ds-space-4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity var(--ds-transition-base), visibility var(--ds-transition-base);
+  overflow-y: auto;
+}
+
+.ds-modal.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Modal dialog */
+.ds-modal-dialog {
+  position: relative;
+  width: 100%;
+  max-width: 32rem;
+  background-color: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-shadow-2xs);
+  transform: scale(0.95) translateY(0.5rem);
+  transition: transform var(--ds-transition-base);
+}
+
+.ds-modal.open .ds-modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* Sizes */
+.ds-modal-sm .ds-modal-dialog { max-width: 24rem; }
+.ds-modal-lg .ds-modal-dialog { max-width: 48rem; }
+.ds-modal-xl .ds-modal-dialog { max-width: 64rem; }
+.ds-modal-fullscreen .ds-modal-dialog {
+  max-width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+}
+
+/* Sections */
+.ds-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-modal-title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-font-semibold);
+}
+
+.ds-modal-close,
+.ds-offcanvas-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  color: var(--ds-text-muted);
+  transition: background-color var(--ds-transition-fast), color var(--ds-transition-fast);
+  cursor: pointer;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.ds-modal-close:hover,
+.ds-offcanvas-close:hover {
+  background-color: var(--ds-bg-muted);
+  color: var(--ds-text);
+}
+
+.ds-modal-body {
+  padding: var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+}
+
+.ds-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-top: 1px solid var(--ds-border);
+}
+
+/* Body scroll lock */
+body.ds-overlay-open {
+  overflow: hidden;
+}
+
+/* --- Offcanvas (Side panel) --- */
+
+.ds-offcanvas {
+  position: fixed;
+  z-index: var(--ds-z-modal);
+  background-color: var(--ds-surface);
+  box-shadow: var(--ds-shadow-2xs);
+  transition: transform var(--ds-transition-slow), visibility var(--ds-transition-slow);
+  visibility: hidden;
+  overflow-y: auto;
+}
+
+.ds-offcanvas.open {
+  visibility: visible;
+}
+
+.ds-offcanvas-start {
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 20rem;
+  transform: translateX(-100%);
+}
+.ds-offcanvas-start.open { transform: translateX(0); }
+
+.ds-offcanvas-end {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 20rem;
+  transform: translateX(100%);
+}
+.ds-offcanvas-end.open { transform: translateX(0); }
+
+.ds-offcanvas-top {
+  top: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  max-height: 50vh;
+  transform: translateY(-100%);
+}
+.ds-offcanvas-top.open { transform: translateY(0); }
+
+.ds-offcanvas-bottom {
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: auto;
+  max-height: 50vh;
+  transform: translateY(100%);
+}
+.ds-offcanvas-bottom.open { transform: translateY(0); }
+
+.ds-offcanvas-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-offcanvas-title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-font-semibold);
+}
+
+.ds-offcanvas-body {
+  padding: var(--ds-space-4);
+}
+
+/* Dark mode (neutral scale) */
+[data-ds-theme="dark"] .ds-modal-dialog {
+  background-color: var(--ds-neutral-800);
+  border-color: transparent;
+}
+[data-ds-theme="dark"] .ds-offcanvas {
+  background-color: var(--ds-neutral-800);
+}

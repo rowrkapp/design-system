@@ -1,0 +1,19 @@
+{
+  "name": "@rowrk/design-system",
+  "version": "1.0.0",
+  "description": "A portable, vanilla JS/CSS design system with headless interactive components",
+  "main": "js/index.js",
+  "type": "module",
+  "files": [
+    "css/",
+    "js/"
+  ],
+  "keywords": [
+    "design-system",
+    "components",
+    "vanilla-js",
+    "css",
+    "ui"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,101 @@
+/* ============================================================
+   Stepper Component
+   ============================================================ */
+
+.ds-stepper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ds-space-2);
+}
+
+.ds-stepper-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  flex: 1;
+}
+
+.ds-stepper-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: var(--ds-radius-full);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  flex-shrink: 0;
+  background-color: var(--ds-bg-muted);
+  color: var(--ds-text-muted);
+  transition: all var(--ds-transition-fast);
+}
+
+.ds-stepper-label {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-text-muted);
+  white-space: nowrap;
+}
+
+.ds-stepper-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--ds-gray-200);
+  margin: 0 var(--ds-space-2);
+  align-self: center;
+  transition: background-color var(--ds-transition-fast);
+}
+
+/* Active state */
+.ds-stepper-item.active .ds-stepper-icon {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+}
+.ds-stepper-item.active .ds-stepper-label {
+  color: var(--ds-text);
+}
+
+/* Completed state */
+.ds-stepper-item.completed .ds-stepper-icon {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+}
+.ds-stepper-item.completed .ds-stepper-label {
+  color: var(--ds-text);
+}
+.ds-stepper-item.completed + .ds-stepper-line,
+.ds-stepper-item.completed .ds-stepper-line {
+  background-color: var(--ds-primary-600);
+}
+
+/* Error state */
+.ds-stepper-item.error .ds-stepper-icon {
+  background-color: var(--ds-danger-600);
+  color: var(--ds-white);
+}
+.ds-stepper-item.error .ds-stepper-label {
+  color: var(--ds-danger-600);
+}
+
+/* Vertical stepper */
+.ds-stepper-vertical {
+  flex-direction: column;
+}
+
+.ds-stepper-vertical .ds-stepper-item {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.ds-stepper-vertical .ds-stepper-line {
+  width: 2px;
+  height: 2rem;
+  flex: none;
+  margin: var(--ds-space-1) 0;
+  margin-left: calc(0.875rem - 1px); /* Center under icon */
+}
+
+/* Stepper content (for vertical) */
+.ds-stepper-content {
+  padding-left: var(--ds-space-4);
+}

@@ -1,0 +1,181 @@
+/* ============================================================
+   Card Component
+   ============================================================ */
+
+/* Matches Preline: flex flex-col bg-card border-card-line shadow-2xs rounded-xl */
+.ds-card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-xl);
+  box-shadow: var(--ds-shadow-2xs);  /* shadow-2xs — Preline default */
+  overflow: hidden;
+  transition: box-shadow var(--ds-transition-base);
+}
+
+.ds-card-hover:hover {
+  box-shadow: var(--ds-shadow-lg);
+}
+
+.ds-card-shadow {
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/* Preline: header uses bg-surface border-b border-card-header py-3 px-4 */
+.ds-card-header {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  background-color: var(--ds-bg-muted);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-card-body {
+  padding: var(--ds-space-4);
+}
+
+/* Preline: footer uses bg-surface border-t border-card-footer py-3 px-4 */
+.ds-card-footer {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  background-color: var(--ds-bg-muted);
+  border-top: 1px solid var(--ds-border);
+}
+
+.ds-card-img-top {
+  width: 100%;
+  object-fit: cover;
+}
+
+.ds-card-title {
+  font-size: var(--ds-text-lg);
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text);
+}
+
+.ds-card-subtitle {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  margin-top: var(--ds-space-1);
+}
+
+.ds-card-text {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  margin-top: var(--ds-space-2);
+}
+
+.ds-card-link {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-primary-600);
+  text-decoration: none;
+}
+.ds-card-link:hover {
+  color: var(--ds-primary-700);
+  text-decoration: underline;
+}
+
+/* Horizontal card */
+.ds-card-horizontal {
+  display: flex;
+  flex-direction: row;
+}
+.ds-card-horizontal .ds-card-img-side {
+  width: 200px;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Size variants */
+.ds-card-sm .ds-card-body,
+.ds-card-sm .ds-card-header,
+.ds-card-sm .ds-card-footer {
+  padding: 0.75rem;
+}
+
+.ds-card-lg .ds-card-body,
+.ds-card-lg .ds-card-header,
+.ds-card-lg .ds-card-footer {
+  padding: 1.5rem;
+}
+
+/* Top border accent */
+.ds-card-border-top-primary {
+  border-top: 3px solid var(--ds-primary-600);
+}
+
+.ds-card-border-top-success {
+  border-top: 3px solid var(--ds-success-600);
+}
+
+.ds-card-border-top-danger {
+  border-top: 3px solid var(--ds-danger-600);
+}
+
+.ds-card-border-top-warning {
+  border-top: 3px solid var(--ds-warning-600);
+}
+
+/* Image bottom */
+.ds-card-img-bottom {
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Image overlay */
+.ds-card-img-overlay {
+  position: relative;
+}
+
+.ds-card-img-overlay .ds-card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: var(--ds-space-4) var(--ds-space-5);
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.6));
+  color: white;
+  border-radius: inherit;
+}
+
+/* Hover scale on image */
+.ds-card-img-scale .ds-card-img-top,
+.ds-card-img-scale .ds-card-img-bottom {
+  transition: transform 300ms;
+}
+
+.ds-card-img-scale:hover .ds-card-img-top,
+.ds-card-img-scale:hover .ds-card-img-bottom {
+  transform: scale(1.05);
+}
+
+/* Card group */
+.ds-card-group {
+  display: flex;
+  gap: 0;
+}
+
+.ds-card-group > .ds-card {
+  border-radius: 0;
+  border-right: 0;
+}
+
+.ds-card-group > .ds-card:first-child {
+  border-top-left-radius: var(--ds-radius-xl);
+  border-bottom-left-radius: var(--ds-radius-xl);
+}
+
+.ds-card-group > .ds-card:last-child {
+  border-top-right-radius: var(--ds-radius-xl);
+  border-bottom-right-radius: var(--ds-radius-xl);
+  border-right: 1px solid var(--ds-border);
+}
+
+/* Tinted header/footer */
+.ds-card-header-muted {
+  background-color: var(--ds-bg-subtle);
+}
+
+.ds-card-footer-muted {
+  background-color: var(--ds-bg-subtle);
+}

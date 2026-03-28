@@ -1,0 +1,108 @@
+/* ============================================================
+   Carousel Component
+   ============================================================ */
+
+.ds-carousel {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-carousel-inner {
+  display: flex;
+  transition: transform var(--ds-transition-slow);
+  will-change: transform;
+}
+
+.ds-carousel-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+}
+
+.ds-carousel-slide img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Controls */
+.ds-carousel-prev,
+.ds-carousel-next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-full);
+  background-color: rgba(255, 255, 255, 0.8);
+  border: none;
+  cursor: pointer;
+  box-shadow: var(--ds-shadow-md);
+  transition: background-color var(--ds-transition-fast);
+  color: var(--ds-gray-800);
+}
+
+.ds-carousel-prev:hover,
+.ds-carousel-next:hover {
+  background-color: var(--ds-white);
+}
+
+.ds-carousel-prev { left: var(--ds-space-3); }
+.ds-carousel-next { right: var(--ds-space-3); }
+
+.ds-carousel-prev:disabled,
+.ds-carousel-next:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Pagination dots */
+.ds-carousel-dots {
+  display: flex;
+  justify-content: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-3) 0;
+}
+
+.ds-carousel-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-gray-300);
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color var(--ds-transition-fast), width var(--ds-transition-fast);
+}
+
+.ds-carousel-dot.active {
+  background-color: var(--ds-primary-600);
+  width: 1.5rem;
+  border-radius: var(--ds-radius-full);
+}
+
+/* Fade variant */
+.ds-carousel-fade .ds-carousel-inner {
+  position: relative;
+  transition: none;
+}
+
+.ds-carousel-fade .ds-carousel-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity var(--ds-transition-slow);
+}
+
+.ds-carousel-fade .ds-carousel-slide:first-child {
+  position: relative;
+}
+
+.ds-carousel-fade .ds-carousel-slide.active {
+  opacity: 1;
+  z-index: 1;
+}

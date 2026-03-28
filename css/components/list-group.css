@@ -1,0 +1,254 @@
+/* ============================================================
+   List Group & Timeline Component
+   ============================================================ */
+
+/* --- List Group --- */
+
+.ds-list-group {
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  overflow: hidden;
+}
+
+.ds-list-group-item {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-3) var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text);
+  border-bottom: 1px solid var(--ds-border);
+  background-color: var(--ds-surface);
+  text-decoration: none;
+}
+
+.ds-list-group-item:last-child {
+  border-bottom: none;
+}
+
+a.ds-list-group-item,
+button.ds-list-group-item {
+  cursor: pointer;
+  transition: background-color var(--ds-transition-fast);
+}
+
+a.ds-list-group-item:hover,
+button.ds-list-group-item:hover {
+  background-color: var(--ds-bg-subtle);
+}
+
+.ds-list-group-item.active {
+  background-color: var(--ds-primary-50);
+  color: var(--ds-primary-700);
+}
+
+.ds-list-group-flush {
+  border: none;
+  border-radius: 0;
+}
+
+/* --- Timeline --- */
+
+.ds-timeline {
+  position: relative;
+  padding-left: var(--ds-space-8);
+}
+
+.ds-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.9375rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: var(--ds-border);
+}
+
+.ds-timeline-item {
+  position: relative;
+  padding-bottom: var(--ds-space-6);
+}
+
+.ds-timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+.ds-timeline-marker {
+  position: absolute;
+  left: calc(-1 * var(--ds-space-8) + 0.5rem);
+  top: 0.125rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: var(--ds-radius-full);
+  background-color: var(--ds-primary-600);
+  border: 2px solid var(--ds-surface);
+}
+
+.ds-timeline-marker-success { background-color: var(--ds-success-500); }
+.ds-timeline-marker-danger  { background-color: var(--ds-danger-500); }
+.ds-timeline-marker-warning { background-color: var(--ds-warning-500); }
+
+.ds-timeline-title {
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text);
+}
+
+.ds-timeline-time {
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-faint);
+  margin-top: var(--ds-space-0-5);
+}
+
+.ds-timeline-content {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  margin-top: var(--ds-space-1);
+}
+
+/* --- Chat Bubble --- */
+
+.ds-chat {
+  display: flex;
+  gap: var(--ds-space-3);
+  max-width: 80%;
+}
+
+.ds-chat-end {
+  margin-left: auto;
+  flex-direction: row-reverse;
+}
+
+.ds-chat-bubble {
+  padding: var(--ds-space-3) var(--ds-space-4);
+  border-radius: var(--ds-radius-xl);
+  font-size: var(--ds-text-sm);
+  line-height: 1.5;
+}
+
+.ds-chat-bubble-sent {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+  border-bottom-right-radius: var(--ds-radius-sm);
+}
+
+.ds-chat-bubble-received {
+  background-color: var(--ds-bg-muted);
+  color: var(--ds-text);
+  border-bottom-left-radius: var(--ds-radius-sm);
+}
+
+.ds-chat-time {
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-faint);
+  margin-top: var(--ds-space-1);
+}
+
+/* --- List Group Variants --- */
+
+/* Striped */
+.ds-list-group-striped .ds-list-group-item:nth-child(even) {
+  background: var(--ds-bg-subtle);
+}
+
+/* No gutters */
+.ds-list-group-flush .ds-list-group-item {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Horizontal */
+.ds-list-group-horizontal {
+  flex-direction: row;
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-list-group-horizontal .ds-list-group-item {
+  border-bottom: 0;
+  border-right: 1px solid var(--ds-border);
+}
+
+.ds-list-group-horizontal .ds-list-group-item:last-child {
+  border-right: 0;
+}
+
+/* Disabled */
+.ds-list-group-item.disabled,
+.ds-list-group-item:disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+/* Icon slot */
+.ds-list-group-item-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  color: var(--ds-text-muted);
+}
+
+/* --- Timeline Variants --- */
+
+/* Timeline avatar marker */
+.ds-timeline-marker-avatar {
+  position: absolute;
+  left: calc(-1 * var(--ds-space-8) + 0.25rem);
+  top: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: var(--ds-radius-full);
+  object-fit: cover;
+  border: 2px solid var(--ds-surface);
+}
+
+/* Timeline icon marker */
+.ds-timeline-marker-icon {
+  position: absolute;
+  left: calc(-1 * var(--ds-space-8));
+  top: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--ds-radius-full);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+}
+
+/* Timeline date heading */
+.ds-timeline-heading {
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding-bottom: var(--ds-space-3);
+  margin-bottom: var(--ds-space-3);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+/* --- Chat Variants --- */
+
+/* Chat avatar */
+.ds-chat-avatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--ds-radius-full);
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+/* Chat status */
+.ds-chat-status {
+  font-size: var(--ds-text-xs);
+  color: var(--ds-text-faint);
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+/* Chat shadow on sent */
+.ds-chat-bubble-sent {
+  box-shadow: var(--ds-shadow-sm);
+}

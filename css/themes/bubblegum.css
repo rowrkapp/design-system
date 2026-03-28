@@ -1,0 +1,29 @@
+/* ============================================================
+   Bubblegum Theme — Bright, playful (Pink primary)
+   ============================================================ */
+
+[data-ds-theme-preset="bubblegum"] {
+  --ds-primary-50:  var(--ds-brand-pink-50);
+  --ds-primary-100: var(--ds-brand-pink-100);
+  --ds-primary-200: var(--ds-brand-pink-200);
+  --ds-primary-300: var(--ds-brand-pink-300);
+  --ds-primary-400: var(--ds-brand-pink-400);
+  --ds-primary-500: var(--ds-brand-pink-500);
+  --ds-primary-600: var(--ds-brand-pink-600);
+  --ds-primary-700: var(--ds-brand-pink-700);
+  --ds-primary-800: var(--ds-brand-pink-800);
+  --ds-primary-900: var(--ds-brand-pink-900);
+
+  --ds-bg: #fffbfc;
+  --ds-bg-subtle: #fef5f7;
+  --ds-bg-muted: #fce8ee;
+}
+
+[data-ds-theme-preset="bubblegum"][data-ds-theme="dark"] {
+  --ds-bg: #1e0c14;
+  --ds-bg-subtle: #1a0810;
+  --ds-bg-muted: #30141e;
+  --ds-surface: #24101a;
+  --ds-border: #40202e;
+  --ds-border-strong: #522a3c;
+}

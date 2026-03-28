@@ -1,0 +1,16 @@
+/* Legend Indicator */
+.ds-legend { display: inline-flex; align-items: center; gap: var(--ds-space-1-5); font-size: var(--ds-text-sm); color: var(--ds-text-muted); }
+.ds-legend-dot { width: 0.5rem; height: 0.5rem; border-radius: var(--ds-radius-full); flex-shrink: 0; }
+/* Colors */
+.ds-legend-primary .ds-legend-dot { background-color: var(--ds-primary-600); }
+.ds-legend-success .ds-legend-dot { background-color: var(--ds-success-500); }
+.ds-legend-danger .ds-legend-dot { background-color: var(--ds-danger-500); }
+.ds-legend-warning .ds-legend-dot { background-color: var(--ds-warning-500); }
+.ds-legend-info .ds-legend-dot { background-color: var(--ds-info-500); }
+.ds-legend-dark .ds-legend-dot { background-color: var(--ds-gray-800); }
+.ds-legend-gray .ds-legend-dot { background-color: var(--ds-gray-400); }
+.ds-legend-indigo .ds-legend-dot { background-color: #4f46e5; }
+.ds-legend-purple .ds-legend-dot { background-color: #9333ea; }
+.ds-legend-pink .ds-legend-dot { background-color: #ec4899; }
+/* Legend group */
+.ds-legend-group { display: flex; flex-wrap: wrap; gap: var(--ds-space-4); }

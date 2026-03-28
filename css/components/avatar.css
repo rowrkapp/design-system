@@ -1,0 +1,159 @@
+/* ============================================================
+   Avatar Component
+   ============================================================ */
+
+.ds-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-full);
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: var(--ds-gray-200);
+  color: var(--ds-gray-600);
+  font-weight: var(--ds-font-semibold);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Sizes */
+.ds-avatar-xs { width: 1.5rem; height: 1.5rem; font-size: var(--ds-text-xs); }
+.ds-avatar-sm { width: 2rem; height: 2rem; font-size: var(--ds-text-xs); }
+.ds-avatar-lg { width: 3rem; height: 3rem; font-size: var(--ds-text-base); }
+.ds-avatar-xl { width: 3.5rem; height: 3.5rem; font-size: var(--ds-text-lg); }
+.ds-avatar-2xl { width: 4.5rem; height: 4.5rem; font-size: var(--ds-text-2xl); }
+
+/* Status indicator */
+.ds-avatar-status {
+  position: relative;
+}
+.ds-avatar-status::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: var(--ds-radius-full);
+  border: 2px solid var(--ds-surface);
+}
+.ds-avatar-status-online::after { background-color: var(--ds-success-500); }
+.ds-avatar-status-offline::after { background-color: var(--ds-gray-400); }
+.ds-avatar-status-busy::after { background-color: var(--ds-danger-500); }
+.ds-avatar-status-away::after { background-color: var(--ds-warning-500); }
+
+/* Avatar group */
+.ds-avatar-group {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: flex-end;
+}
+.ds-avatar-group .ds-avatar {
+  border: 2px solid var(--ds-surface);
+  margin-left: -0.625rem;
+}
+.ds-avatar-group .ds-avatar:last-child {
+  margin-left: 0;
+}
+
+/* Rounded square variant */
+.ds-avatar-square {
+  border-radius: var(--ds-radius-lg);
+}
+
+/* --- Solid Color Variants --- */
+
+.ds-avatar-primary {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+}
+.ds-avatar-success {
+  background-color: var(--ds-success-600);
+  color: var(--ds-white);
+}
+.ds-avatar-danger {
+  background-color: var(--ds-danger-600);
+  color: var(--ds-white);
+}
+.ds-avatar-warning {
+  background-color: var(--ds-warning-500);
+  color: var(--ds-white);
+}
+.ds-avatar-info {
+  background-color: var(--ds-info-500);
+  color: var(--ds-white);
+}
+
+/* --- Soft Color Variants --- */
+
+.ds-avatar-soft-primary {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-700);
+}
+.ds-avatar-soft-success {
+  background-color: var(--ds-success-100);
+  color: var(--ds-success-700);
+}
+.ds-avatar-soft-danger {
+  background-color: var(--ds-danger-100);
+  color: var(--ds-danger-700);
+}
+.ds-avatar-soft-warning {
+  background-color: var(--ds-warning-100);
+  color: var(--ds-warning-700);
+}
+.ds-avatar-soft-info {
+  background-color: var(--ds-info-100);
+  color: var(--ds-info-700);
+}
+
+/* --- Outline Variants --- */
+
+.ds-avatar-outline-primary {
+  border: 2px solid var(--ds-primary-600);
+  background-color: transparent;
+  color: var(--ds-primary-600);
+}
+.ds-avatar-outline-success {
+  border: 2px solid var(--ds-success-600);
+  background-color: transparent;
+  color: var(--ds-success-600);
+}
+.ds-avatar-outline-danger {
+  border: 2px solid var(--ds-danger-600);
+  background-color: transparent;
+  color: var(--ds-danger-600);
+}
+
+/* White / Elevated */
+.ds-avatar-white {
+  background-color: var(--ds-white);
+  color: var(--ds-gray-600);
+  box-shadow: var(--ds-shadow-sm);
+  border: 1px solid var(--ds-border);
+}
+
+/* Icon placeholder */
+.ds-avatar-placeholder svg {
+  width: 60%;
+  height: 60%;
+}
+
+/* Top status indicator */
+.ds-avatar-status-top::after {
+  top: 0;
+  right: 0;
+  bottom: auto;
+}
+
+/* Status ring (larger border) */
+.ds-avatar-status-ring::after {
+  border: 3px solid var(--ds-surface);
+}

@@ -1,0 +1,29 @@
+/* ============================================================
+   Ocean Theme — Cool tones (Cyan primary)
+   ============================================================ */
+
+[data-ds-theme-preset="ocean"] {
+  --ds-primary-50:  var(--ds-brand-cyan-50);
+  --ds-primary-100: var(--ds-brand-cyan-100);
+  --ds-primary-200: var(--ds-brand-cyan-200);
+  --ds-primary-300: var(--ds-brand-cyan-300);
+  --ds-primary-400: var(--ds-brand-cyan-400);
+  --ds-primary-500: var(--ds-brand-cyan-500);
+  --ds-primary-600: var(--ds-brand-cyan-600);
+  --ds-primary-700: var(--ds-brand-cyan-700);
+  --ds-primary-800: var(--ds-brand-cyan-800);
+  --ds-primary-900: var(--ds-brand-cyan-900);
+
+  --ds-bg: #f8fdfe;
+  --ds-bg-subtle: #f0fafb;
+  --ds-bg-muted: #e5f5f7;
+}
+
+[data-ds-theme-preset="ocean"][data-ds-theme="dark"] {
+  --ds-bg: #0c1b1e;
+  --ds-bg-subtle: #091618;
+  --ds-bg-muted: #142a2e;
+  --ds-surface: #0f1f22;
+  --ds-border: #1e3a40;
+  --ds-border-strong: #2a4e56;
+}

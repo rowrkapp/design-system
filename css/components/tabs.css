@@ -1,0 +1,316 @@
+/* ============================================================
+   Tabs & Nav Component
+   ============================================================ */
+
+/* --- Tabs --- */
+
+.ds-tabs {
+  display: flex;
+  gap: 0;
+  border-bottom: 2px solid var(--ds-border);
+}
+
+/* Matches Preline: py-4 px-1, after: pseudo underline */
+.ds-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-4) var(--ds-space-1);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  border: none;
+  margin-bottom: -1px;
+  cursor: pointer;
+  transition: color var(--ds-transition-fast);
+  white-space: nowrap;
+  text-decoration: none;
+  background: none;
+}
+
+.ds-tab::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background-color var(--ds-transition-fast);
+}
+
+.ds-tab:hover {
+  color: var(--ds-primary-600);
+}
+
+.ds-tab.active {
+  color: var(--ds-primary-600);
+  font-weight: var(--ds-font-semibold);
+}
+
+.ds-tab.active::after {
+  background-color: var(--ds-primary-600);
+}
+
+.ds-tab:disabled,
+.ds-tab.disabled {
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.ds-tab-badge {
+  font-size: var(--ds-text-xs);
+  padding: 0.125rem 0.5rem;
+  background-color: var(--ds-gray-100);
+  border-radius: var(--ds-radius-full);
+}
+
+.ds-tab.active .ds-tab-badge {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-700);
+}
+
+/* Tab content */
+.ds-tab-content {
+  padding: var(--ds-space-4) 0;
+}
+
+.ds-tab-pane {
+  display: none;
+}
+
+.ds-tab-pane.active {
+  display: block;
+  animation: ds-fade-in 0.15s ease-in;
+}
+
+@keyframes ds-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* --- Pill Tabs --- */
+
+.ds-tabs-pill {
+  border-bottom: none;
+  gap: var(--ds-space-1);
+  background-color: var(--ds-bg-muted);
+  padding: var(--ds-space-1);
+  border-radius: var(--ds-radius-lg);
+}
+
+.ds-tabs-pill .ds-tab {
+  border-bottom: none;
+  margin-bottom: 0;
+  border-radius: var(--ds-radius-md);
+  padding: var(--ds-space-2) var(--ds-space-3);
+}
+
+.ds-tabs-pill .ds-tab.active {
+  background-color: var(--ds-surface);
+  color: var(--ds-text);
+  box-shadow: var(--ds-shadow-sm);
+}
+
+/* --- Vertical Tabs --- */
+
+.ds-tabs-vertical {
+  flex-direction: column;
+  border-bottom: none;
+  border-right: 2px solid var(--ds-border);
+}
+
+.ds-tabs-vertical .ds-tab {
+  border-bottom: none;
+  border-right: 2px solid transparent;
+  margin-bottom: 0;
+  margin-right: -2px;
+}
+
+.ds-tabs-vertical .ds-tab.active {
+  border-right-color: var(--ds-primary-600);
+}
+
+/* --- Nav (horizontal navigation links) --- */
+
+.ds-nav {
+  display: flex;
+  gap: var(--ds-space-1);
+}
+
+.ds-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-text-muted);
+  border-radius: var(--ds-radius-md);
+  text-decoration: none;
+  transition: color var(--ds-transition-fast), background-color var(--ds-transition-fast);
+  cursor: pointer;
+}
+
+.ds-nav-item:hover {
+  color: var(--ds-text);
+  background-color: var(--ds-bg-muted);
+}
+
+.ds-nav-item.active {
+  color: var(--ds-primary-600);
+  background-color: var(--ds-primary-50);
+}
+
+/* --- Breadcrumb --- */
+
+.ds-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  font-size: var(--ds-text-sm);
+}
+
+.ds-breadcrumb-item {
+  color: var(--ds-text-muted);
+  text-decoration: none;
+}
+
+.ds-breadcrumb-item:hover {
+  color: var(--ds-primary-600);
+}
+
+.ds-breadcrumb-item.active {
+  color: var(--ds-text);
+  font-weight: var(--ds-font-medium);
+}
+
+.ds-breadcrumb-separator {
+  color: var(--ds-text-faint);
+  font-size: var(--ds-text-xs);
+  user-select: none;
+}
+
+/* --- Pagination --- */
+
+.ds-pagination {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+}
+
+.ds-page-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  height: 2.25rem;
+  padding: 0 var(--ds-space-2);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  border: 1px solid var(--ds-border);
+  border-radius: var(--ds-radius-lg);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--ds-transition-fast);
+  background: none;
+}
+
+.ds-page-item:hover {
+  background-color: var(--ds-bg-muted);
+  color: var(--ds-text);
+}
+
+.ds-page-item.active {
+  background-color: var(--ds-primary-600);
+  color: var(--ds-white);
+  border-color: var(--ds-primary-600);
+}
+
+.ds-page-item:disabled,
+.ds-page-item.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+/* --- Tab Icons --- */
+
+.ds-tab-icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+/* --- Card Tabs --- */
+
+.ds-tabs-card {
+  border-bottom: none;
+  gap: 0.25rem;
+}
+.ds-tabs-card .ds-tab {
+  border: 1px solid transparent;
+  border-bottom: none;
+  border-radius: var(--ds-radius-lg) var(--ds-radius-lg) 0 0;
+  margin-bottom: 0;
+  padding: 0.625rem 1rem;
+  background: var(--ds-bg-subtle);
+}
+.ds-tabs-card .ds-tab.active {
+  background: var(--ds-surface);
+  border-color: var(--ds-border);
+  border-bottom-color: var(--ds-surface);
+  position: relative;
+  z-index: 1;
+}
+.ds-tabs-card + .ds-tab-content {
+  border: 1px solid var(--ds-border);
+  border-radius: 0 0 var(--ds-radius-lg) var(--ds-radius-lg);
+  margin-top: -1px;
+  padding: 1rem;
+}
+
+/* --- Centered Tabs --- */
+
+.ds-tabs-center {
+  justify-content: center;
+}
+
+/* --- Right-aligned Tabs --- */
+
+.ds-tabs-end {
+  justify-content: flex-end;
+}
+
+/* --- Scrollable Tabs --- */
+
+.ds-tabs-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  flex-wrap: nowrap;
+}
+.ds-tabs-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* --- Pagination Bordered Group --- */
+
+.ds-pagination-group .ds-page-item {
+  border-radius: 0;
+  margin-left: -1px;
+}
+.ds-pagination-group .ds-page-item:first-child {
+  border-radius: var(--ds-radius-lg) 0 0 var(--ds-radius-lg);
+}
+.ds-pagination-group .ds-page-item:last-child {
+  border-radius: 0 var(--ds-radius-lg) var(--ds-radius-lg) 0;
+}
+
+/* --- Mini Pagination --- */
+
+.ds-pagination-mini {
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+}

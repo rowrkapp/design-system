@@ -1,0 +1,22 @@
+/* Rating Component */
+.ds-rating { display: inline-flex; gap: 0.125rem; }
+.ds-rating-item { display: inline-flex; cursor: pointer; color: var(--ds-gray-300); transition: color 150ms; }
+.ds-rating-item:hover, .ds-rating-item.active { color: var(--ds-warning-500); }
+.ds-rating-item svg { width: 1.25rem; height: 1.25rem; }
+/* Sizes */
+.ds-rating-sm .ds-rating-item svg { width: 1rem; height: 1rem; }
+.ds-rating-lg .ds-rating-item svg { width: 1.75rem; height: 1.75rem; }
+/* Fill on hover up to hovered item */
+.ds-rating:hover .ds-rating-item { color: var(--ds-warning-500); }
+.ds-rating .ds-rating-item:hover ~ .ds-rating-item { color: var(--ds-gray-300); }
+/* Static (display only, no hover) */
+.ds-rating-static { pointer-events: none; }
+.ds-rating-static .ds-rating-item { cursor: default; }
+/* Readonly with partial fill */
+.ds-rating-half .ds-rating-item { position: relative; }
+/* Color variants */
+.ds-rating-danger .ds-rating-item:hover, .ds-rating-danger .ds-rating-item.active { color: var(--ds-danger-500); }
+.ds-rating-danger:hover .ds-rating-item { color: var(--ds-danger-500); }
+.ds-rating-danger .ds-rating-item:hover ~ .ds-rating-item { color: var(--ds-gray-300); }
+/* Label */
+.ds-rating-label { font-size: var(--ds-text-sm); color: var(--ds-text-muted); margin-left: var(--ds-space-2); display: inline-flex; align-items: center; }

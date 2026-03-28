@@ -1,0 +1,41 @@
+/* ============================================================
+   Harvest Theme — Warm, low-contrast (Amber primary)
+   ============================================================ */
+
+[data-ds-theme-preset="harvest"] {
+  --ds-primary-50:  var(--ds-brand-amber-50);
+  --ds-primary-100: var(--ds-brand-amber-100);
+  --ds-primary-200: var(--ds-brand-amber-200);
+  --ds-primary-300: var(--ds-brand-amber-300);
+  --ds-primary-400: var(--ds-brand-amber-400);
+  --ds-primary-500: var(--ds-brand-amber-500);
+  --ds-primary-600: var(--ds-brand-amber-600);
+  --ds-primary-700: var(--ds-brand-amber-700);
+  --ds-primary-800: var(--ds-brand-amber-800);
+  --ds-primary-900: var(--ds-brand-amber-900);
+
+  /* Warm-shifted neutrals */
+  --ds-bg: #fefdfb;
+  --ds-bg-subtle: #faf8f5;
+  --ds-bg-muted: #f5f1ec;
+  --ds-surface: #fefdfb;
+  --ds-layer: #fefdfb;
+  --ds-border: #e8e2d9;
+  --ds-border-strong: #d6cec3;
+  --ds-text: #44403c;
+  --ds-text-muted: #78716c;
+  --ds-text-faint: #a8a29e;
+}
+
+[data-ds-theme-preset="harvest"][data-ds-theme="dark"] {
+  --ds-bg: #1c1917;
+  --ds-bg-subtle: #1a1614;
+  --ds-bg-muted: #292524;
+  --ds-surface: #1c1917;
+  --ds-layer: #1c1917;
+  --ds-border: #44403c;
+  --ds-border-strong: #57534e;
+  --ds-text: #e7e5e4;
+  --ds-text-muted: #a8a29e;
+  --ds-text-faint: #78716c;
+}

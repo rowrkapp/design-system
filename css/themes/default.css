@@ -1,0 +1,188 @@
+/* ============================================================
+   Default Theme — Clean, high-contrast (Blue primary)
+   This is the base theme. Other themes override specific tokens.
+   ============================================================ */
+
+@import "./brands.css";
+
+/* ---- Semantic Tokens: Light Mode ---- */
+:root,
+[data-ds-theme="light"] {
+  /* Page */
+  --ds-bg: var(--ds-white);
+  --ds-bg-subtle: var(--ds-gray-50);
+  --ds-bg-muted: var(--ds-gray-100);
+  --ds-text: var(--ds-gray-800);
+  --ds-text-muted: var(--ds-gray-500);
+  --ds-text-faint: var(--ds-gray-400);
+
+  /* Surfaces */
+  --ds-surface: var(--ds-white);
+  --ds-surface-raised: var(--ds-white);
+  --ds-layer: var(--ds-white);
+  --ds-layer-hover: var(--ds-gray-50);
+
+  /* Borders */
+  --ds-border: var(--ds-gray-200);
+  --ds-border-strong: var(--ds-gray-300);
+
+  /* Semantic: Primary action */
+  --ds-primary: var(--ds-primary-600);
+  --ds-primary-fg: var(--ds-white);
+  --ds-primary-hover: var(--ds-primary-700);
+  --ds-primary-focus: var(--ds-primary-700);
+
+  /* Semantic: Secondary action */
+  --ds-secondary: var(--ds-gray-900);
+  --ds-secondary-fg: var(--ds-white);
+  --ds-secondary-hover: var(--ds-gray-800);
+
+  /* Semantic: Muted/Subtle */
+  --ds-muted: var(--ds-gray-50);
+  --ds-muted-fg: var(--ds-gray-400);
+  --ds-muted-hover: var(--ds-gray-100);
+
+  /* Semantic: Destructive */
+  --ds-destructive: var(--ds-danger-500);
+  --ds-destructive-fg: var(--ds-white);
+  --ds-destructive-hover: var(--ds-danger-600);
+
+  /* Component: Card */
+  --ds-card-bg: var(--ds-white);
+  --ds-card-border: var(--ds-gray-200);
+  --ds-card-divider: var(--ds-gray-200);
+
+  /* Component: Dropdown */
+  --ds-dropdown-bg: var(--ds-white);
+  --ds-dropdown-border: transparent;
+  --ds-dropdown-item-hover: var(--ds-gray-100);
+  --ds-dropdown-divider: var(--ds-gray-200);
+
+  /* Component: Overlay / Modal */
+  --ds-overlay-bg: var(--ds-white);
+  --ds-overlay-border: transparent;
+  --ds-overlay-divider: var(--ds-gray-200);
+
+  /* Component: Tooltip */
+  --ds-tooltip-bg: var(--ds-gray-900);
+  --ds-tooltip-fg: var(--ds-white);
+
+  /* Component: Navbar */
+  --ds-navbar-bg: var(--ds-white);
+  --ds-navbar-border: var(--ds-gray-200);
+  --ds-navbar-link: var(--ds-gray-800);
+  --ds-navbar-link-hover: var(--ds-gray-100);
+
+  /* Component: Sidebar */
+  --ds-sidebar-bg: var(--ds-white);
+  --ds-sidebar-border: var(--ds-gray-200);
+  --ds-sidebar-link: var(--ds-gray-800);
+  --ds-sidebar-link-hover: var(--ds-gray-100);
+  --ds-sidebar-link-active: var(--ds-gray-100);
+
+  /* Component: Table */
+  --ds-table-border: var(--ds-gray-200);
+
+  /* Component: Switch */
+  --ds-switch-bg: var(--ds-gray-300);
+  --ds-switch-knob: var(--ds-white);
+
+  /* Scrollbar */
+  --ds-scrollbar-track: var(--ds-gray-100);
+  --ds-scrollbar-thumb: var(--ds-gray-300);
+
+  /* Chart palette */
+  --ds-chart-1: var(--ds-primary-600);
+  --ds-chart-2: var(--ds-primary-400);
+  --ds-chart-3: var(--ds-primary-200);
+  --ds-chart-4: var(--ds-primary-800);
+  --ds-chart-5: #9333ea;
+  --ds-chart-6: #22d3ee;
+  --ds-chart-7: #f97316;
+}
+
+/* ---- Semantic Tokens: Dark Mode (neutral scale — matches Preline) ---- */
+[data-ds-theme="dark"] {
+  /* Page */
+  --ds-bg: var(--ds-neutral-800);
+  --ds-bg-subtle: var(--ds-neutral-900);
+  --ds-bg-muted: var(--ds-neutral-700);
+  --ds-text: var(--ds-neutral-200);
+  --ds-text-muted: var(--ds-neutral-400);
+  --ds-text-faint: var(--ds-neutral-500);
+
+  /* Surfaces */
+  --ds-surface: var(--ds-neutral-800);
+  --ds-surface-raised: var(--ds-neutral-700);
+  --ds-layer: var(--ds-neutral-800);
+  --ds-layer-hover: var(--ds-neutral-700);
+
+  /* Borders */
+  --ds-border: var(--ds-neutral-700);
+  --ds-border-strong: var(--ds-neutral-600);
+
+  /* Semantic: Primary action (lighter shade for dark bg) */
+  --ds-primary: var(--ds-primary-500);
+  --ds-primary-fg: var(--ds-white);
+  --ds-primary-hover: var(--ds-primary-600);
+  --ds-primary-focus: var(--ds-primary-600);
+
+  /* Semantic: Secondary action */
+  --ds-secondary: var(--ds-white);
+  --ds-secondary-fg: var(--ds-neutral-800);
+  --ds-secondary-hover: var(--ds-neutral-100);
+
+  /* Semantic: Muted/Subtle */
+  --ds-muted: var(--ds-neutral-800);
+  --ds-muted-fg: var(--ds-neutral-500);
+  --ds-muted-hover: var(--ds-neutral-700);
+
+  /* Semantic: Destructive */
+  --ds-destructive: var(--ds-danger-500);
+  --ds-destructive-fg: var(--ds-white);
+  --ds-destructive-hover: var(--ds-danger-600);
+
+  /* Component: Card */
+  --ds-card-bg: var(--ds-neutral-800);
+  --ds-card-border: var(--ds-neutral-700);
+  --ds-card-divider: var(--ds-neutral-700);
+
+  /* Component: Dropdown */
+  --ds-dropdown-bg: var(--ds-neutral-900);
+  --ds-dropdown-border: transparent;
+  --ds-dropdown-item-hover: var(--ds-neutral-800);
+  --ds-dropdown-divider: var(--ds-neutral-800);
+
+  /* Component: Overlay / Modal */
+  --ds-overlay-bg: var(--ds-neutral-800);
+  --ds-overlay-border: transparent;
+  --ds-overlay-divider: var(--ds-neutral-700);
+
+  /* Component: Tooltip — inverted in dark mode */
+  --ds-tooltip-bg: var(--ds-white);
+  --ds-tooltip-fg: var(--ds-neutral-800);
+
+  /* Component: Navbar */
+  --ds-navbar-bg: var(--ds-neutral-800);
+  --ds-navbar-border: var(--ds-neutral-700);
+  --ds-navbar-link: var(--ds-neutral-200);
+  --ds-navbar-link-hover: var(--ds-neutral-700);
+
+  /* Component: Sidebar */
+  --ds-sidebar-bg: var(--ds-neutral-800);
+  --ds-sidebar-border: var(--ds-neutral-700);
+  --ds-sidebar-link: var(--ds-neutral-200);
+  --ds-sidebar-link-hover: var(--ds-neutral-700);
+  --ds-sidebar-link-active: var(--ds-neutral-700);
+
+  /* Component: Table */
+  --ds-table-border: var(--ds-neutral-700);
+
+  /* Component: Switch */
+  --ds-switch-bg: var(--ds-neutral-600);
+  --ds-switch-knob: var(--ds-white);
+
+  /* Scrollbar */
+  --ds-scrollbar-track: var(--ds-neutral-700);
+  --ds-scrollbar-thumb: var(--ds-neutral-500);
+}

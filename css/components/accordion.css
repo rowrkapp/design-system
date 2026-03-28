@@ -1,0 +1,116 @@
+/* ============================================================
+   Accordion Component
+   ============================================================ */
+
+/* Default: no outer border — matches Preline's basic accordion */
+.ds-accordion {
+  /* Container for accordion items */
+}
+
+.ds-accordion-item {
+  /* Default: no borders between items */
+}
+
+/* Bordered variant — matches Preline: bg-layer border-layer-line -mt-px first:rounded-t-lg last:rounded-b-lg */
+.ds-accordion-bordered .ds-accordion-item {
+  background-color: var(--ds-surface);
+  border: 1px solid var(--ds-border);
+  margin-top: -1px;
+}
+
+.ds-accordion-bordered .ds-accordion-item:first-child {
+  border-top-left-radius: var(--ds-radius-lg);
+  border-top-right-radius: var(--ds-radius-lg);
+}
+
+.ds-accordion-bordered .ds-accordion-item:last-child {
+  border-bottom-left-radius: var(--ds-radius-lg);
+  border-bottom-right-radius: var(--ds-radius-lg);
+}
+
+.ds-accordion-bordered .ds-accordion-toggle {
+  padding: var(--ds-space-4) var(--ds-space-5);
+}
+
+.ds-accordion-bordered .ds-accordion-content {
+  padding: 0 var(--ds-space-5) var(--ds-space-4);
+}
+
+/* Matches Preline: py-3 inline-flex items-center gap-x-3 w-full font-semibold text-start */
+.ds-accordion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: var(--ds-space-3) 0;
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  border-radius: var(--ds-radius-lg);
+  transition: color var(--ds-transition-fast);
+}
+
+.ds-accordion-toggle:hover {
+  color: var(--ds-text-muted);
+}
+
+.ds-accordion-toggle:focus-visible {
+  outline: none;
+  color: var(--ds-text-muted);
+}
+
+/* Preline uses +/- icons with show/hide toggling. Support both patterns. */
+.ds-accordion-icon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  transition: transform var(--ds-transition-base);
+}
+
+/* +/- icon toggling (Preline default) */
+.ds-accordion-icon-plus { display: block; }
+.ds-accordion-icon-minus { display: none; }
+.ds-accordion-item.active .ds-accordion-icon-plus { display: none; }
+.ds-accordion-item.active .ds-accordion-icon-minus { display: block; }
+
+/* Chevron rotation (alternative pattern) */
+.ds-accordion-item.active .ds-accordion-icon-chevron {
+  transform: rotate(180deg);
+}
+
+/* Active toggle text color — matches Preline's hs-accordion-active:text-primary-active */
+.ds-accordion-item.active .ds-accordion-toggle {
+  color: var(--ds-primary-600);
+}
+
+/* Preline: transition-[height] duration-300 */
+.ds-accordion-body {
+  overflow: hidden;
+  max-height: 0;
+  transition: max-height 300ms ease;
+}
+
+.ds-accordion-item.active .ds-accordion-body {
+  max-height: var(--ds-accordion-height, 500px);
+}
+
+.ds-accordion-content {
+  color: var(--ds-text);
+}
+
+/* Flush variant (no outer border, dividers only) */
+.ds-accordion-flush {
+  border: none;
+  border-radius: 0;
+}
+
+.ds-accordion-flush .ds-accordion-item {
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-accordion-flush .ds-accordion-item:last-child {
+  border-bottom: none;
+}

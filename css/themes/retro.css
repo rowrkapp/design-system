@@ -1,0 +1,25 @@
+/* ============================================================
+   Retro Theme — High-contrast (Fuchsia primary)
+   ============================================================ */
+
+[data-ds-theme-preset="retro"] {
+  --ds-primary-50:  var(--ds-brand-fuchsia-50);
+  --ds-primary-100: var(--ds-brand-fuchsia-100);
+  --ds-primary-200: var(--ds-brand-fuchsia-200);
+  --ds-primary-300: var(--ds-brand-fuchsia-300);
+  --ds-primary-400: var(--ds-brand-fuchsia-400);
+  --ds-primary-500: var(--ds-brand-fuchsia-500);
+  --ds-primary-600: var(--ds-brand-fuchsia-600);
+  --ds-primary-700: var(--ds-brand-fuchsia-700);
+  --ds-primary-800: var(--ds-brand-fuchsia-800);
+  --ds-primary-900: var(--ds-brand-fuchsia-900);
+}
+
+[data-ds-theme-preset="retro"][data-ds-theme="dark"] {
+  --ds-bg: #18091e;
+  --ds-bg-subtle: #14071a;
+  --ds-bg-muted: #2a1436;
+  --ds-surface: #1e0e26;
+  --ds-border: #3d1f4e;
+  --ds-border-strong: #4e2a62;
+}

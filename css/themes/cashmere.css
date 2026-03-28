@@ -1,0 +1,29 @@
+/* ============================================================
+   Cashmere Theme — Dusty rose, muted elegance (Mauve primary)
+   ============================================================ */
+
+[data-ds-theme-preset="cashmere"] {
+  --ds-primary-50:  var(--ds-brand-mauve-50);
+  --ds-primary-100: var(--ds-brand-mauve-100);
+  --ds-primary-200: var(--ds-brand-mauve-200);
+  --ds-primary-300: var(--ds-brand-mauve-300);
+  --ds-primary-400: var(--ds-brand-mauve-400);
+  --ds-primary-500: var(--ds-brand-mauve-500);
+  --ds-primary-600: var(--ds-brand-mauve-600);
+  --ds-primary-700: var(--ds-brand-mauve-700);
+  --ds-primary-800: var(--ds-brand-mauve-800);
+  --ds-primary-900: var(--ds-brand-mauve-900);
+
+  --ds-bg: #fdfbfc;
+  --ds-bg-subtle: #f9f5f7;
+  --ds-bg-muted: #f2eaee;
+}
+
+[data-ds-theme-preset="cashmere"][data-ds-theme="dark"] {
+  --ds-bg: #1c1418;
+  --ds-bg-subtle: #181014;
+  --ds-bg-muted: #2c2028;
+  --ds-surface: #201820;
+  --ds-border: #3e2e38;
+  --ds-border-strong: #503c4a;
+}

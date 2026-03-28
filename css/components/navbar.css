@@ -1,0 +1,220 @@
+/* ============================================================
+   Navbar / Sidebar Component
+   ============================================================ */
+
+/* --- Navbar --- */
+
+.ds-navbar {
+  position: relative;
+  max-width: 85rem;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--ds-space-3) var(--ds-space-4);
+}
+
+@media (min-width: 640px) {
+  .ds-navbar {
+    padding-left: var(--ds-space-6);
+    padding-right: var(--ds-space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .ds-navbar {
+    padding-left: var(--ds-space-8);
+    padding-right: var(--ds-space-8);
+  }
+}
+
+.ds-navbar-container {
+  background-color: var(--ds-surface);
+  border-bottom: 1px solid var(--ds-border);
+}
+
+.ds-navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-2);
+  font-size: var(--ds-text-xl);
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text);
+  text-decoration: none;
+}
+
+.ds-navbar-brand img {
+  height: 2rem;
+  width: auto;
+}
+
+.ds-navbar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-5);
+}
+
+@media (min-width: 640px) {
+  .ds-navbar-nav {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    margin-top: 0;
+    padding-inline-start: var(--ds-space-5);
+  }
+}
+
+.ds-navbar-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-2) var(--ds-space-3);
+  font-size: var(--ds-text-sm);
+  font-weight: var(--ds-font-medium);
+  color: var(--ds-text-muted);
+  text-decoration: none;
+  transition: color var(--ds-transition-fast);
+}
+
+.ds-navbar-link:hover {
+  color: var(--ds-primary-600);
+}
+
+.ds-navbar-link:focus {
+  outline: none;
+  color: var(--ds-primary-600);
+}
+
+.ds-navbar-link.active {
+  color: var(--ds-primary-600);
+  font-weight: var(--ds-font-medium);
+}
+
+/* Navbar collapse (mobile) */
+.ds-navbar-collapse {
+  display: none;
+}
+
+.ds-navbar-collapse.open {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ds-space-1);
+  padding: var(--ds-space-3) 0;
+}
+
+.ds-navbar-toggler {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ds-radius-md);
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: var(--ds-text);
+}
+
+.ds-navbar-toggler:hover {
+  background-color: var(--ds-bg-muted);
+}
+
+/* Responsive: show toggler, hide nav on small screens */
+@media (max-width: 768px) {
+  .ds-navbar-toggler {
+    display: inline-flex;
+  }
+  .ds-navbar-nav.ds-navbar-responsive {
+    display: none;
+  }
+  .ds-navbar-collapse.open .ds-navbar-link {
+    width: 100%;
+  }
+}
+
+/* Sticky navbar */
+.ds-navbar-sticky {
+  position: sticky;
+  top: 0;
+  z-index: var(--ds-z-sticky);
+}
+
+/* --- Sidebar --- */
+
+.ds-sidebar {
+  width: 16rem;
+  min-height: 100vh;
+  background-color: var(--ds-surface);
+  border-right: 1px solid var(--ds-border);
+  padding: var(--ds-space-4) 0;
+  overflow-y: auto;
+  flex-shrink: 0;
+  transition: width var(--ds-transition-slow);
+}
+
+.ds-sidebar-header {
+  padding: var(--ds-space-2) var(--ds-space-4);
+  margin-bottom: var(--ds-space-4);
+}
+
+.ds-sidebar-section {
+  margin-bottom: var(--ds-space-4);
+}
+
+.ds-sidebar-section-title {
+  padding: var(--ds-space-2) var(--ds-space-4);
+  font-size: var(--ds-text-xs);
+  font-weight: var(--ds-font-semibold);
+  color: var(--ds-text-faint);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.ds-sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: var(--ds-space-3);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  font-size: var(--ds-text-sm);
+  color: var(--ds-text-muted);
+  text-decoration: none;
+  transition: color var(--ds-transition-fast), background-color var(--ds-transition-fast);
+}
+
+.ds-sidebar-link:hover {
+  color: var(--ds-text);
+  background-color: var(--ds-bg-muted);
+}
+
+.ds-sidebar-link.active {
+  color: var(--ds-primary-600);
+  background-color: var(--ds-primary-50);
+}
+
+.ds-sidebar-link-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+.ds-sidebar-link.active .ds-sidebar-link-icon {
+  opacity: 1;
+}
+
+/* Collapsed sidebar */
+.ds-sidebar-collapsed {
+  width: 4rem;
+}
+
+.ds-sidebar-collapsed .ds-sidebar-link span,
+.ds-sidebar-collapsed .ds-sidebar-section-title {
+  display: none;
+}
+
+.ds-sidebar-collapsed .ds-sidebar-link {
+  justify-content: center;
+  padding: var(--ds-space-3);
+}

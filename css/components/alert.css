@@ -1,0 +1,158 @@
+/* ============================================================
+   Alert Component
+   ============================================================ */
+
+/* Matches Preline: p-4 rounded-lg text-sm */
+.ds-alert {
+  display: flex;
+  gap: var(--ds-space-4);
+  padding: var(--ds-space-4);
+  border-radius: var(--ds-radius-lg);
+  font-size: var(--ds-text-sm);
+  line-height: 1.5;
+}
+
+.ds-alert-icon {
+  flex-shrink: 0;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-top: 0.125rem;
+}
+
+.ds-alert-body {
+  flex: 1;
+}
+
+.ds-alert-title {
+  font-weight: var(--ds-font-semibold);
+  margin-bottom: var(--ds-space-1);
+}
+
+.ds-alert-dismiss {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--ds-radius-full);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--ds-transition-fast);
+}
+.ds-alert-dismiss:hover { opacity: 1; }
+
+/* Soft variants — matches Preline: bg-{color}-100 border-{color}-200 text-{color}-800 */
+.ds-alert-primary {
+  background-color: var(--ds-primary-100);
+  color: var(--ds-primary-800);
+  border: 1px solid var(--ds-primary-200);
+}
+.ds-alert-success {
+  background-color: #ccfbf1;  /* teal-100 */
+  color: #115e59;  /* teal-800 */
+  border: 1px solid #99f6e4;  /* teal-200 */
+}
+.ds-alert-danger {
+  background-color: var(--ds-danger-100);
+  color: #991b1b;  /* red-800 */
+  border: 1px solid #fecaca;  /* red-200 */
+}
+.ds-alert-warning {
+  background-color: var(--ds-warning-100);
+  color: #854d0e;  /* yellow-800 */
+  border: 1px solid #fde68a;  /* yellow-200 */
+}
+.ds-alert-info {
+  background-color: var(--ds-info-100);
+  color: var(--ds-info-700);
+  border: 1px solid #a5f3fc;  /* cyan-200 */
+}
+
+/* Solid variants — matches Preline: bg-{token} text-foreground-inverse */
+.ds-alert-solid-primary { background-color: var(--ds-primary-600); color: var(--ds-white); border: none; }
+.ds-alert-solid-success { background-color: #14b8a6; color: var(--ds-white); border: none; }  /* teal-500 */
+.ds-alert-solid-danger  { background-color: var(--ds-danger-500); color: var(--ds-white); border: none; }
+.ds-alert-solid-warning { background-color: #eab308; color: var(--ds-white); border: none; }  /* yellow-500 */
+.ds-alert-solid-dark    { background-color: var(--ds-gray-900); color: var(--ds-white); border: none; }
+
+/* Border-left accent */
+.ds-alert-border {
+  border-radius: 0;
+  border: none;
+  border-left: 4px solid;
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+.ds-alert-border.ds-alert-primary { border-left-color: var(--ds-primary-500); background-color: var(--ds-bg-subtle); color: var(--ds-text); }
+.ds-alert-border.ds-alert-success { border-left-color: var(--ds-success-500); background-color: var(--ds-bg-subtle); color: var(--ds-text); }
+.ds-alert-border.ds-alert-danger  { border-left-color: var(--ds-danger-500); background-color: var(--ds-bg-subtle); color: var(--ds-text); }
+.ds-alert-border.ds-alert-warning { border-left-color: var(--ds-warning-500); background-color: var(--ds-bg-subtle); color: var(--ds-text); }
+
+/* Transition for dismiss */
+.ds-alert-dismissing {
+  opacity: 0;
+  transform: scale(0.95);
+  transition: opacity var(--ds-transition-fast), transform var(--ds-transition-fast);
+}
+
+/* Border-top accent */
+.ds-alert-border-top {
+  border-radius: 0;
+  border: none;
+  border-top: 4px solid;
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+
+.ds-alert-border-top.ds-alert-primary {
+  border-top-color: var(--ds-primary-500);
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+
+.ds-alert-border-top.ds-alert-success {
+  border-top-color: var(--ds-success-500);
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+
+.ds-alert-border-top.ds-alert-danger {
+  border-top-color: var(--ds-danger-500);
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+
+.ds-alert-border-top.ds-alert-warning {
+  border-top-color: var(--ds-warning-500);
+  background-color: var(--ds-bg-subtle);
+  color: var(--ds-text);
+}
+
+/* Dark alert */
+.ds-alert-dark {
+  background-color: var(--ds-gray-800);
+  color: var(--ds-gray-100);
+  border: 1px solid var(--ds-gray-700);
+}
+
+/* Light alert */
+.ds-alert-light {
+  background-color: var(--ds-white);
+  color: var(--ds-gray-800);
+  border: 1px solid var(--ds-gray-200);
+}
+
+/* Alert actions */
+.ds-alert-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+/* Alert link */
+.ds-alert-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
